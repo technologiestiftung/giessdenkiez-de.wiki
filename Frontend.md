@@ -2,6 +2,7 @@ Welcome to the frontend documentation of **Gieß Den Kiez**!
 
 ## Stack
 
+### The client stack
 - **UI Framework**: [React](https://reactjs.org/)
 - **State management**: A customized [Unistore](https://github.com/developit/unistore)
 - **External data management and caching**: [React Query](https://github.com/tannerlinsley/react-query)
@@ -11,11 +12,20 @@ Welcome to the frontend documentation of **Gieß Den Kiez**!
 - **Data visualizations**: [D3](https://github.com/d3/d3)
 - **Icons**: [Material UI Icons](https://material-ui.com/components/material-icons/)
 
+### The development stack
+- **Programming Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Build tool**: [Webpack](https://webpack.js.org/) with [babel](https://babeljs.io/)
+- **Unit testing**: [Jest](https://jestjs.io/) with [Testing Library](https://testing-library.com/)
+- **UI-components testing**: [Storybook](https://storybook.js.org/)
+- **Code linting**: [Eslint](https://eslint.org/)
+- **Code formatting**: [Prettier](https://prettier.io/)
+- 
+
 ## External Services
 - **Map**: [Mapbox](https://www.mapbox.com/)
 - **Authentication**: [Auth0](https://auth0.com/)
 
-## Installation
+## Getting Started
 
 1. Clone the repo and install the dependencies
 ```sh
@@ -29,6 +39,36 @@ npm install
   - `MAPBOX_API_KEY`: This is the API key that connects the map component to Mapbox. This key should start with `pk.`.
   - `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, and `AUTH0_AUDIENCE` are related to Auth0. Follow their documentation to find the relevant values.
   - `USER_DATA_API_URL` is a wrapper around user management. Follow [this guide](FIXME) to setup.
-  - `API_ENDPOINT_DEV` and `API_ENDPOINT_PROD` is the URL the backend API of the application. Follow [this guide](FIXME) to setup.
+  - `API_ENDPOINT` is the URL of the application's API. Follow [this guide](FIXME) to setup.
 
-3. To be continued...
+3. Once the env variables are set, start the development server:
+```sh
+npm run dev
+```
+
+### Quality management
+
+1. To run the tests while developing, run:
+```sh
+npm t # Or npm run test
+```
+
+2. To test your components in an isolated storybook, run:
+```sh
+npm run storybook
+```
+
+3. To find and fix problems in your JavaScript code, run:
+```sh
+npm run lint-fix
+```
+
+4. To format your code automatically, run:
+```sh
+npm run prettier:write
+``` 
+
+5. To type-check your code, run:
+```sh
+npm run type-check
+```
