@@ -74,8 +74,8 @@ npm run type-check
 
 ### QM with Github actions
 
-To ensure that a Pull Request is not merged with errors, we use github actions to lint, format, type-check, test, etc. The github actions are located in the `.github/workflows` directory. Failing checks will prevent pull requests from merging, unless the warning are ignored by an administrator and the PR merged anyway.
+To ensure that a Pull Request is not merged with errors, we use GitHub actions to lint, format, type-check, test, etc. The GitHub actions are located in the `.github/workflows` directory. Failing checks will prevent pull requests from merging unless the warning is ignored by an administrator and the PR merged anyway.
 
 ## Deployment
 
-We are currently deploying Giess Den Kiez on [Netlify](https://www.netlify.com/). The netlify configuration file is called `netlify.toml` and can be found in the project's root. For more information about how to deploy to netlify, see [this guide](https://docs.netlify.com/configure-builds/get-started/).
+We are currently deploying Giess Den Kiez on [Netlify](https://www.netlify.com/). The Netlify configuration file is called `netlify.toml` and can be found in the project's root. For more information about how to deploy to Netlify, see [this guide](https://docs.netlify.com/configure-builds/get-started/).
