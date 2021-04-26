@@ -19,9 +19,8 @@ Welcome to the frontend documentation of **Gieß Den Kiez**!
 - **UI-components testing**: [Storybook](https://storybook.js.org/)
 - **Code linting**: [Eslint](https://eslint.org/)
 - **Code formatting**: [Prettier](https://prettier.io/)
-- 
 
-## External Services
+### External services stack
 - **Map**: [Mapbox](https://www.mapbox.com/)
 - **Authentication**: [Auth0](https://auth0.com/)
 
