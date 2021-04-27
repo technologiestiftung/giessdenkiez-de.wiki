@@ -16,5 +16,32 @@ We use the excellent library [React Query](https://github.com/tannerlinsley/reac
 
 #### Custom hooks
 
-We mentioned above that we create custom hooks. We do that to be able to access external data from anywhere in the application.
-To be continues...
+We mentioned above that we create custom hooks. We do that to be able to access external data from anywhere in the application, without caring about how and when the data is fetched.
+
+Example usage:
+```ts
+const MyCustomComponent: FC = () => {
+  const { items, error } = useItems();
+  if (!error && !items) return "Loading items...";
+  return <div>Items: {items.length}</div>;
+};
+```
+
+Example hook:
+```ts
+type ItemsType = any[] | undefined;
+
+const reactQueryOptions = {
+  staleTime: Infinity,          // Per example, fetch once and never again, as the query is never stale 
+  refetchOnWindowFocus: false,  // Per example, disable the default of refetching when focussing window
+};  
+
+const useItems = () => {
+  const { data: items, error } = useQuery<ItemsType[], Error>(
+    "items",                    // Unique key used to gather cached data
+    asynchronouslyFetchItems,   // Async function fetching the data
+    reactQueryOptions           // Options describing when and how to refetch and chache the data
+  );
+  return { error, items };
+};
+```
