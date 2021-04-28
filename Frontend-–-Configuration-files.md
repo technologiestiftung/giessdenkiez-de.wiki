@@ -26,5 +26,5 @@ At the root of the project, there are a few configuration files to be aware of:
 | `.github`/`workflows`/`test.yml` | Runs the code quality checks such as type-checking, code linting, unit testing, etc.|
 | `webpack`/`common.config.js` | Tells [Webpack](https://webpack.js.org/) how to bundle the files into a browser-readbale js bundle. This file is both used in production and in development mode. |
 | `webpack`/`dev.config.js` | Tells [Webpack](https://webpack.js.org/) how to bundle the **development** files into a browser-readbale js bundle. This file is used only in development mode. |
-| `webpack`/`prod.config.js` | Tells [Webpack](https://webpack.js.org/) how to bundle the **development** files into a browser-readbale js bundle. This file is used only in development mode. |
+| `webpack`/`prod.config.js` | Tells [Webpack](https://webpack.js.org/) how to bundle the **production** files into a browser-readbale js bundle. This file is used only in production mode. |
 | `webpack`/`service-worker-setup.js` | Creates a [Mock Service Worker](https://mswjs.io/) to be used in demo mode. This intercepts the server requests and mocks them (fakes their return value). |
