@@ -48,7 +48,7 @@ const MyCustomComponent: FC = () => {
 
 ## Internal, UI data
 
-One would be tempted to put every piece of state in the global state. However, this leads to more complexity and more difficult refactoring time. Instead, the internal UI state should always be managed as deeply in the component tree as required. Most of the time, this is achieved using React's `useState` or `useReducer` hook. This is a good way to handle state but regardless of the technique used, the reason to always limit the state to the deepest part of the component tree structure is to reduce complexity and make refactoring easier. When everything is everywhere, a busy developer will gladly, because he/she doesn't know if it's still used somewhere, leave dead code here and there or break another feature that relies on the same piece of state.
+One would be tempted to put every piece of state in the global state. However, this leads to more complexity and more difficult refactoring time. Instead, the internal UI state should always be managed as deeply in the component tree as required. Most of the time, this is achieved using React's `useState` or `useReducer` hook. This is a good way to handle state but regardless of the technique used, the reason to always limit the state to the deepest part of the component tree structure is to reduce complexity and make refactoring easier. When everything is everywhere, a busy developer will gladly (because they don't know if it's still used somewhere) leave dead code here and there or break another feature that relies on the same piece of state.
 
 ## The (un)avoidable: Global UI state
 
