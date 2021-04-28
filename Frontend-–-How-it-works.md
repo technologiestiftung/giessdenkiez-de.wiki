@@ -11,14 +11,6 @@ This page will try to cover the following topics:
 
 Routing is achieved using [`react-router-dom`](https://github.com/ReactTraining/react-router#readme). The routes are defined in the `Sidebar` component, as the rest of the components (Map, Legend, etc) always remain visible.
 
-There are 3 main routes:
-- `/about`: Displays information about the project as well as the FAQ
-- `/search`: Displays the full-text search as well as the filters
-- `/profile`: Displays profile information when logged in and a login link when logged out
-- `/tree/:treeId`: Displays information about a selected tree
-
-Each `Sidebar` route is wrapped by a `SidebarWrapper` component that sets basic common styles and layout for all pages.
-
 The [`react-router-dom`](https://github.com/ReactTraining/react-router#readme) has a `Provider` that provides routing context to the application. This Provider is used in the `Providers` file.
 
 ## Layout & Styling
@@ -30,6 +22,8 @@ Layouting and Styling is achieved using [`styled-components`](https://github.com
 Those are placed in the `assets` folder:
 - `Global.tsx`: The **Gieß Den Kiez** global styles 
 - `RCSliderStyles`, `MapboxStyleOverride`, etc. include CSS that is required for external libaries to display correctly
+
+The `GlobalStyles` component is rendered in the `Providers` file.
 
 ### Component-based Styles
 
@@ -53,7 +47,7 @@ const SidebarTitle = styled.h2`
 
 ### The Map
 
-The Map is a React component that uses [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) to render a [Mapbox](https://www.mapbox.com/) Map. 
+The `Map` is a React component that uses [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) to render a [Mapbox](https://www.mapbox.com/) map. 
 
 Here a few duties of the Map component:
 - Configure the Mapbox base-map styles
@@ -63,7 +57,33 @@ Here a few duties of the Map component:
 - Render additional UI elements such as hover tooltips or zoom navigation.
 - Configure features such a geolocalisation?
 
+The `Map` component is rendered in the `App` file.
+
 <details>
   <summary>Beware of the components complexity!</summary>
   Currently, the Map component is too long and too complex. We are working on simplifying it and better separating the above tasks into dedicated files. Feel free to contribute with a PR if you have improvement suggestions! ⚒
 </details>
+
+### The Sidebar
+
+The `Sidebar` component is a React component in which the routing takes place. Each `Sidebar` route is wrapped by a `SidebarWrapper` component that sets basic common styles and layout for all pages. It has basic styles showing/positioning the shadowed white background and the close button.
+
+There are 4 main routes:
+- `/about`: Displays information about the project as well as the FAQ
+- `/search`: Displays the full-text search as well as the filters
+- `/profile`: Displays profile information when logged in and a login link when logged out
+- `/tree/:treeId`: Displays information about a selected tree
+
+The `Sidebar` component is rendered in the `App` file.
+
+### The Overlay
+
+The `Overlay` (or Slashscreen) is a React component that welcomes the user when it arrives on the page for the first time. It introduces the project, gives an overview on how to navigate the interface, and gives some basic advice on how to water the trees. Finally, it provides a login button for registered users to log in easily.
+
+The `Overlay` component is rendered in the `App` file.
+
+### The Legend
+
+The `Legend` component is a React component that describe how data is visually displayed. It is displayed in the bottom right corner of the app and is collapsible. Depending on the selected dataset (pumps, trees, or rain), the legends adapts.
+
+The `Legend` component is rendered in the `App` file.
