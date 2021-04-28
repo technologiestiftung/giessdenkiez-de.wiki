@@ -45,6 +45,8 @@ const SidebarTitle = styled.h2`
 
 [`styled-components`](https://github.com/styled-components/styled-components) allows us to use an app-wide theme. You can see in the example above how the theme is accessed from within a component. The theme is nothing else than a JavaScript object, which must be provided to [`styled-components`](https://github.com/styled-components/styled-components)'s `ThemeProvider`, which in turn provides it via context to the application. The latter is used in our `Providers` file.
 
+## Components
+
 ### The Map
 
 The `Map` is a React component that uses [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) to render a [Mapbox](https://www.mapbox.com/) map. 
