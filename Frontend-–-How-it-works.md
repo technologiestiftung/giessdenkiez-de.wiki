@@ -1,4 +1,4 @@
-On this page, we will talk about the business logic of the app, which are the main component and how is everything wired together.
+On this page, we will talk about the business logic of the app, which are the main components and how is everything wired together.
 
 This page will try to cover the following topics:
 - **Routing**: How is page navigation achieved
@@ -27,7 +27,7 @@ The `GlobalStyles` component is rendered in the `Providers` file.
 
 ### Component-based Styles
 
-Those are defined as recommended by [`styled-components`](https://github.com/styled-components/styled-components).
+See the [`styled-components` documentation](https://styled-components.com/docs/basics#getting-started) to see how to write Styled Components.
 
 Example:
 ```tsx
@@ -80,7 +80,7 @@ The `Sidebar` component is rendered in the `App` file.
 
 ### The Overlay
 
-The `Overlay` (or Slashscreen) is a React component that welcomes the user when it arrives on the page for the first time. It introduces the project, gives an overview on how to navigate the interface, and gives some basic advice on how to water the trees. Finally, it provides a login button for registered users to log in easily.
+The `Overlay` (or Splashscreen) is a React component that welcomes the user when they arrives on the page for the first time. It introduces the project, gives an overview on how to navigate the interface, and gives some basic advice on how to water the trees. Finally, it provides a login button for registered users to log in easily.
 
 The `Overlay` component is rendered in the `App` file.
 
