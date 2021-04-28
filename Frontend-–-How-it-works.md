@@ -87,3 +87,7 @@ The `Overlay` component is rendered in the `App` file.
 The `Legend` component is a React component that describe how data is visually displayed. It is displayed in the bottom right corner of the app and is collapsible. Depending on the selected dataset (pumps, trees, or rain), the legends adapts.
 
 The `Legend` component is rendered in the `App` file.
+
+### Other components
+
+Other components such as the `Credits` (logos on the top right corner), `Loading` screen, `Cookie` banner, or `ImprintAndPrivacy` links are all rendered in the `App` file, as it is the entry file for all global aka. "always visible" components.
