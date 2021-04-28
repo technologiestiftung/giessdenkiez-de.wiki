@@ -36,7 +36,7 @@ npm install
 
 2. Duplicate the `.env.sample` file, name it `.env` and adapt the values accordingly
   - `MAPBOX_API_KEY`: This is the API key that connects the map component to Mapbox. This key should start with `pk.`.
-  - `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, and `AUTH0_AUDIENCE` are related to Auth0. Follow their documentation to find the relevant values.
+  - `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, and `AUTH0_AUDIENCE` are related to Auth0. Follow [their documentation](https://auth0.com/docs/quickstart/spa/react) to find the relevant values.
   - `USER_DATA_API_URL` is a wrapper around user management. Follow [this guide](FIXME) to setup.
   - `API_ENDPOINT` is the URL of the application's API. Follow [this guide](FIXME) to setup.
 
@@ -78,4 +78,4 @@ To ensure that a Pull Request is not merged with errors, we use GitHub actions t
 
 ## Deployment
 
-We are currently deploying Giess Den Kiez on [Netlify](https://www.netlify.com/). The Netlify configuration file is called `netlify.toml` and can be found in the project's root. For more information about how to deploy to Netlify, see [this guide](https://docs.netlify.com/configure-builds/get-started/).
+We are currently deploying Gieß Den Kiez on [Netlify](https://www.netlify.com/). The Netlify configuration file is called `netlify.toml` and can be found in the project's root. For more information about how to deploy to Netlify, see [this guide](https://docs.netlify.com/configure-builds/get-started/).
