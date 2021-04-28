@@ -56,6 +56,14 @@ const SidebarTitle = styled.h2`
 The Map is a React component that uses [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) to render a [Mapbox](https://www.mapbox.com/) Map. 
 
 Here a few duties of the Map component:
+- Configure the Mapbox base-map styles
 - Generate GeoJson layers to pass down to the relevant [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) components.
-- Adapt the GeoJson layers based on current filters.
+- Adapt the GeoJson layers based on current filters (By altering the styles of the GeoJson features).
 - Manage the viewport itself in order to support "flying toward" a point in the map.
+- Render additional UI elements such as hover tooltips or zoom navigation.
+- Configure features such a geolocalisation?
+
+<details>
+  <summary>Beware of the components complexity!</summary>
+  Currently, the Map component is too long and too complex. We are working on simplifying it and better separating the above tasks into dedicated files. Feel free to contribute with a PR if you have improvement suggestions! ⚒
+</details>
