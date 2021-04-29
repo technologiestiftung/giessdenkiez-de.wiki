@@ -5,12 +5,11 @@
 
 <!-- code_chunk_output -->
 
-- [Giessdenkiez.de Backend](#giessdenkiezde-backend)
-  - [General Overview](#general-overview)
-  - [Prerequisites](#prerequisites)
-  - [Getting Started](#getting-started)
-    - [Setup your Database](#setup-your-database)
-    - [Setup your Database API](#setup-your-database-api)
+- [General Overview](#general-overview)
+- [Prerequisites](#prerequisites)
+- [Getting Started](#getting-started)
+  - [Setup your Database](#setup-your-database)
+  - [Setup your Database API](#setup-your-database-api)
   - [Setup Your User Management API](#setup-your-user-management-api)
 
 <!-- /code_chunk_output -->
@@ -169,7 +168,7 @@ curl --location --request GET 'https://YOUR-APIS-NAME.vercel.app//get?queryType=
 
 To test if your authentication works try to obtain a access token like mentioned above and then make a request to 
 
-```
+```bash
 curl --location --request POST 'https://giessdenkiez-de-postgres-api.vercel.app//post' \
 --header 'Authorization: Bearer YOUR_ACCESS_TOKEN' \
 --header 'Content-Type: application/json' \
@@ -180,5 +179,14 @@ curl --location --request POST 'https://giessdenkiez-de-postgres-api.vercel.app/
 }'
 ```
 
-## Setup Your User Management API
+Hint!: Obtaining an access token for your API is only needed for development. The frontend application does not need to do this step. There we only pass the users token as Request Header `Authorization: Bearer YOUR_USERS_TOKEN` which can be retrieved for logged in users using the Auth0 Jaavascript SDK.
 
+
+
+### Setup Your User Management API
+
+The process to setup and deploy the user management API is nearly the same as for the database API with the difference that this API needs to be authorized to do requests against the "Auth0 Management API System API". Therefore we need to create an additional application within auth0 which will be used as a kind of man in the middle to handle requests for the users.
+
+See this beautiful diagram to understand the auth flow.
+
+![Diagram showing the difference between the db api and the user management api](assets/images/auth-model.png)
