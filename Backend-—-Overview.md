@@ -42,7 +42,7 @@ Below you can find a list of all our public repositories that contain the source
 
 The instructions here are kept short. For some extended explanations see the README's from the referenced repositories.
 
-<<Note("Hint!: We use Terraform to maintain or infrastructure. This is optional. You can set this all up in the AWS console. Having all infrastructure as code makes it easier de develop, maintain and also to tear it down. If you like to use terraform, make sure to follow the [AWS getting started guide](https://learn.hashicorp.com/collections/terraform/aws-get-started) to setup your credentials right and understand the underlying concept.")>>
+**Hint!:** We use Terraform to maintain or infrastructure. This is optional. You can set this all up in the AWS console. Having all infrastructure as code makes it easier de develop, maintain and also to tear it down. If you like to use terraform, make sure to follow the [AWS getting started guide](https://learn.hashicorp.com/collections/terraform/aws-get-started) to setup your credentials right and understand the underlying concept.
 
 
 
