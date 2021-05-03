@@ -10,9 +10,9 @@
 
 ### [[Backend — Overview]]
 
-- [[Backend - Setup Your Database]]
-- [[Backend - Setup Your Database API]]
-- [[Backend - Setup Your User Management API]]
-- [[Backend - Setup Your S3]]
-- [[Backend - Setup Your DWD Harvester]]
-- [[Backend - Setup Your OSM Harvester]]
+- [[Setup Your Database|Backend — Setup Your Database]]
+- [[Setup Your Database API|Backend — Setup Your Database API]]
+- [[Setup Your User Management API|Backend — Setup Your User Management API]]
+- [[Setup Your S3|Backend — Setup Your S3]]
+- [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
+- [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
