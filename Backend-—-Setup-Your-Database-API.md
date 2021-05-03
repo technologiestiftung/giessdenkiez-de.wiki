@@ -1,6 +1,4 @@
 
-# Setup your Database API
-
 You can find more detailed explanations in the APIs repository.
 
 * Login to your auth0.com account. The authorization of the API is based on [this tutorial](https://auth0.com/docs/quickstart/backend/nodejs). We are not using Express.js but the over all concept applies. The take away should be:

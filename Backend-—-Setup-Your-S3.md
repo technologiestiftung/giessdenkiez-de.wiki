@@ -1,5 +1,4 @@
 
-# Setup Your S3
 
 As we did for the database we also use Terraform to setup our S3 where we store these files. As mentioned before. You can use the AWS console to setup these resources. The S3 should have public access and we need this policy and CORS rules enabled.
 

@@ -1,4 +1,4 @@
-# Setup Your User Management API
+
 
 The process to setup and deploy the user management API is nearly the same as for the database API with the difference that this API needs to be authorized to do requests against the "Auth0 Management API System API". Therefore we need to create an additional application within Auth0 which will be used as a kind of man in the middle to handle requests for the users.
 

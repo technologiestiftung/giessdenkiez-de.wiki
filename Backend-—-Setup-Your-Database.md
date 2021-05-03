@@ -1,4 +1,4 @@
-# Setup your Database
+
 
 ```bash
 git clone https://github.com/technologiestiftung/giessdenkiez-de-aws-rds-terraform.git gdk-rds

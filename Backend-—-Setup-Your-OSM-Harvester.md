@@ -1,5 +1,4 @@
 
-# Setup Your OSM Pumps Harvester
 
 The Pumps Harvester is also Python script, packed as an Docker image that is run as a GitHub action from our giessdenkiez-de repository. See our [current active action here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml).
 

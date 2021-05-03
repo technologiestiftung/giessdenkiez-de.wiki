@@ -1,5 +1,4 @@
 
-# Setup your Database API
 
 You can find more detailed explanations in the APIs repository.
 
