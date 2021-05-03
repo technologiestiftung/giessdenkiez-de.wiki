@@ -8,7 +8,7 @@
 - [Tesing & Code Quality](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%93-Testing-&-Code-Quality)
 - [Deploying on Netlify](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%94-Deployment-with-Netlify)
 
-### [[Backend - Overview]]
+### [[Backend — Overview]]
 
 - [[Backend - Setup Your Database]]
 - [[Backend - Setup Your Database API]]
