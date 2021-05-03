@@ -1,16 +1,9 @@
----
-title: Backend Overwiew !
----
-# Giessdenkiez.de Backend
-
-
 <!-- @import "[TOC]" {cmd="toc" depthFrom=2 depthTo=6 orderedList=false} -->
 
 <!-- code_chunk_output -->
 
-- [Giessdenkiez.de Backend](#giessdenkiezde-backend)
-  - [General Overview](#general-overview)
-  - [Prerequisites](#prerequisites)
+- [General Overview](#general-overview)
+- [Prerequisites](#prerequisites)
 
 <!-- /code_chunk_output -->
 
