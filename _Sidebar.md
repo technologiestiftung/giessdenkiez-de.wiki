@@ -1,4 +1,4 @@
-### [Home](https://github.com/technologiestiftung/giessdenkiez-de/wiki)
+### [[Home]]
 ### [[Frontend|Frontend — Installation and Setup]]
 
 - [[Setup & Installation|Frontend — Installation and Setup]]
@@ -10,13 +10,6 @@
 - [[Deploying on Netlify|Frontend — Deploying with Netlify]]
 
 
-<!-- - [Setup & Installation](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%93-Installation-&-Setup)
-- [Configuration files](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%93-Configuration-files)
-- [Code Structure](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%94-Code-Structure)
-- [Working With Data](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%94-Working-With-Data)
-- [How it works](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%93-How-it-works)
-- [Testing & Code Quality](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%93-Testing-&-Code-Quality)
-- [Deploying on Netlify](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%94-Deployment-with-Netlify) -->
 
 ### [[Backend|Backend — Overview]]
 
