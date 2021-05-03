@@ -1,12 +1,12 @@
 ### [Home](https://github.com/technologiestiftung/giessdenkiez-de/wiki)
 ### [[Frontend|Frontend — Installation & Setup]]
 
-- [[Setup & Installation|Frontend — Installation & Setup]]
+- [[Setup & Installation|Frontend — Installation and Setup]]
 - [[Configuration files|Frontend — Configuration files]]
 - [[Code Structure|Frontend — Code Structure]]
 - [[Working With Data|Frontend — Working With Data]]
 - [[How it works|Frontend — How it works]]
-- [[Testing & Code Quality|Frontend — Testing & Code Quality]]
+- [[Testing & Code Quality|Frontend — Testing and Code Quality]]
 - [[Deploying on Netlify|Frontend — Deploying on Netlify]]
 
 
