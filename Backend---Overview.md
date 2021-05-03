@@ -54,7 +54,7 @@ Below you can find a list of all our public repositories that contain the source
 ## Getting Started
 
 
-The instructions here are kept short. For some extended explanations see the README's from repos.
+The instructions here are kept short. For some extended explanations see the README's from the referenced repositories.
 
 ### Setup your Database
 
@@ -143,19 +143,19 @@ npx vercel
 
 ```bash
 # the user for the postgres db
-npx vercel env add plain user
+npx vercel env add user
 # the database name
-npx vercel env add plain database
+npx vercel env add database
 # the database password
-npx vercel env add plain password
+npx vercel env add password
 # the host of the db, aws? render.com? localhost?
-npx vercel env add plain host
+npx vercel env add host
 # defaults to 5432
-npx vercel env add plain port
+npx vercel env add port
 # below are all taken from auth0.com
-npx vercel env add plain jwksuri
-npx vercel env add plain audience
-npx vercel env add plain issuer
+npx vercel env add jwksuri
+npx vercel env add audience
+npx vercel env add issuer
 ```
 
 * Deploy again
@@ -183,14 +183,44 @@ curl --location --request POST 'https://giessdenkiez-de-postgres-api.vercel.app/
 }'
 ```
 
-Hint!: Obtaining an access token for your API is only needed for development. The frontend application does not need to do this step. There we only pass the users token as Request Header `Authorization: Bearer YOUR_USERS_TOKEN` which can be retrieved for logged in users using the Auth0 Jaavascript SDK.
+Hint!: Obtaining an access token for your API is only needed for development. The frontend application does not need to do this step. There we only pass the users token as Request Header `Authorization: Bearer YOUR_kUSERS_TOKEN` which can be retrieved for logged in users using the Auth0 Javascript SDK.
 
 
 
 ### Setup Your User Management API
 
-The process to setup and deploy the user management API is nearly the same as for the database API with the difference that this API needs to be authorized to do requests against the "Auth0 Management API System API". Therefore we need to create an additional application within auth0 which will be used as a kind of man in the middle to handle requests for the users.
+The process to setup and deploy the user management API is nearly the same as for the database API with the difference that this API needs to be authorized to do requests against the "Auth0 Management API System API". Therefore we need to create an additional application within Auth0 which will be used as a kind of man in the middle to handle requests for the users.
 
 See this beautiful diagram to understand the auth flow.
 
+
 ![Diagram showing the difference between the db api and the user management api](assets/images/auth-model.png)
+
+
+The following environment variables are needed.
+
+```bash
+# The endpoint for the API to talk to auth0
+AUTH0_MANAGEMENT_API_URL=https://YOUR_TENANT_NAME.eu.auth0.com/api/v2
+# The endpoint where to get tokens for authentication
+AUTH0_TOKEN_API_URL_MANAGEMENT_API=https://YOUR_TENANT_NAME.eu.auth0.com/oauth/token
+# the identifier of the API within auth0.com
+# This is the default system API
+AUTH0_AUDIENCE_MANAGEMENT_API_AUDIENCE=https://YOUR_TENANT_NAME.eu.auth0.com/api/v2/
+
+AUTH0_CLIENT_SECRET_MANAGEMENT_API=SOME_SECRET
+AUTH0_CLIENT_ID_MANAGEMENT_API=SOME_CLIENT_ID
+AUTH0_AUDIENCE_FRONTEND=YOUR_APIS_AUDIENCE_???_MYSTERIOUS
+AUTH0_ISSUER=https://YOUR_TENANT_NAME.eu.auth0.com/
+
+JWKS_URI=https://YOUR_TENANT_NAME.eu.auth0.com/.well-known/jwks.json
+```
+
+You can add them using the vercel CLI as described for the database API.
+
+
+### Setup Your S3
+
+### Setup Your OSM Pumps Harvester
+
+### Setup Your DWD Harvester
