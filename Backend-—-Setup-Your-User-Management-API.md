@@ -1,83 +1,29 @@
+The process to setup and deploy the user management API is nearly the same as for the database API with the difference that this API needs to be authorized to do requests against the "Auth0 Management API System API". Therefore we need to create an additional application within Auth0 which will be used as a kind of man in the middle to handle requests for the users.
+
+See this beautiful diagram to understand the auth flow.
 
 
-You can find more detailed explanations in the APIs repository.
-
-* Login to your auth0.com account. The authorization of the API is based on [this tutorial](https://auth0.com/docs/quickstart/backend/nodejs). We are not using Express.js but the over all concept applies. The take away should be:
-  * The credentials for your API (jwksuri, audience, issuer)
-  * Tools for testing the API (obtaining a token). e.g.
-
-```bash
-curl --location --request POST 'https://YOUR_AUTH0_DOMAIN.eu.auth0.com/oauth/token' \
---header 'content-type: application/json' \
---data-raw '{
-    "client_id": "YOUR_CLIENT_ID",
-    "client_secret": "YOUR_CLIENT_SECRET",
-    "audience": "YOUR_AUDIENCE",
-    "grant_type": "client_credentials"
-}'
-```
+![Diagram showing the difference between the db api and the user management api](assets/images/auth-model.png)
 
 
-* Login to your vercel.com account
+The following environment variables are needed.
 
 ```bash
-cd gdk-api
-npm ci
-# follow the instructions
-npx vercel login
-# deploy 
+# The endpoint for the API to talk to auth0
+AUTH0_MANAGEMENT_API_URL=https://YOUR_TENANT_NAME.eu.auth0.com/api/v2
+# The endpoint where to get tokens for authentication
+AUTH0_TOKEN_API_URL_MANAGEMENT_API=https://YOUR_TENANT_NAME.eu.auth0.com/oauth/token
+# the identifier of the API within auth0.com
+# This is the default system API
+AUTH0_AUDIENCE_MANAGEMENT_API_AUDIENCE=https://YOUR_TENANT_NAME.eu.auth0.com/api/v2/
+
+AUTH0_CLIENT_SECRET_MANAGEMENT_API=SOME_SECRET
+AUTH0_CLIENT_ID_MANAGEMENT_API=SOME_CLIENT_ID
+AUTH0_AUDIENCE_FRONTEND=YOUR_APIS_AUDIENCE_???_MYSTERIOUS
+AUTH0_ISSUER=https://YOUR_TENANT_NAME.eu.auth0.com/
+
+JWKS_URI=https://YOUR_TENANT_NAME.eu.auth0.com/.well-known/jwks.json
 ```
 
-* Deploy once to setup the API (this will produce errors due to missing environment variables)
-
-```bash
-cd gdk-api
-npx vercel
-```
-
-* Setup your variables. Hint!: You can also do this using the UI vercel if you feel more comfortable with that.
-
-```bash
-# the user for the postgres db
-npx vercel env add user
-# the database name
-npx vercel env add database
-# the database password
-npx vercel env add password
-# the host of the db, aws? render.com? localhost?
-npx vercel env add host
-# defaults to 5432
-npx vercel env add port
-# below are all taken from auth0.com
-npx vercel env add jwksuri
-npx vercel env add audience
-npx vercel env add issuer
-```
-
-* Deploy again
-
-```bash
-npx vercel --prod
-```
-
-Your API should be up and running now. Test it by making a request to
-
-```bash
-curl --location --request GET 'https://YOUR-APIS-NAME.vercel.app//get?queryType=byage&start=1700&end=1799'
-```
-
-To test if your authentication works try to obtain a access token like mentioned above and then make a request to 
-
-```bash
-curl --location --request POST 'https://giessdenkiez-de-postgres-api.vercel.app//post' \
---header 'Authorization: Bearer YOUR_ACCESS_TOKEN' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "queryType":"adopt",
-    "tree_id":"REAL_TREE_ID_FROM_YOUR_DB",
-    "uuid": "auth0|123"
-}'
-```
-
-Hint!: Obtaining an access token for your API is only needed for development. The frontend application does not need to do this step. There we only pass the users token as Request Header `Authorization: Bearer YOUR_kUSERS_TOKEN` which can be retrieved for logged in users using the Auth0 Javascript SDK.
+You can add them using the vercel CLI as described for the database API.
 

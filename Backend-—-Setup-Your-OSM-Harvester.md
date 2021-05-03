@@ -1,5 +1,3 @@
-
-
 The Pumps Harvester is also Python script, packed as an Docker image that is run as a GitHub action from our giessdenkiez-de repository. See our [current active action here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml).
 
 In the example below we  omit all comments that are the same as in the DWD harvester example. Create the file `.github/workflows/pumps-harvester.yml` and add the following code to it.

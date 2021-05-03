@@ -1,34 +1,98 @@
+The DWD harvester is Python script packed as a docker image that can be run as a GitHub action on a schedule. It will:
+
+* Pull radolan data from the DWDs server
+* Stencil this data to only get the rain data from Berlin
+* Generate a geojson file with the rain grid
+* Generate a csv with the trees and the rain sum of the last 30 days
+* Generate vector tiles on Mapbox for mobile usage
 
 
-The process to setup and deploy the user management API is nearly the same as for the database API with the difference that this API needs to be authorized to do requests against the "Auth0 Management API System API". Therefore we need to create an additional application within Auth0 which will be used as a kind of man in the middle to handle requests for the users.
+You will have to update the sourcecode with a shapefile of your city to collect rain data for cities other then Berlin. How to do that can be found in the section `<<<<<<<<<<<<INSERT LINK HERE>>>>>>>>>>>>`.
 
-See this beautiful diagram to understand the auth flow.
+You will also have to create an environment and some encrypted repo secrets.
 
+* https://docs.github.com/en/actions/reference/environments
+* https://docs.github.com/en/actions/reference/encrypted-secrets
+* https://docs.github.com/en/actions/reference/environment-variables
 
-![Diagram showing the difference between the db api and the user management api](assets/images/auth-model.png)
+We are running this from the giessdenkiez-de repository where the frontend is located. 
 
+You should setup a [dedicated AWS IAM user with programmatic access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html) that has access to at least this one S3 bucket. 
 
-The following environment variables are needed.
+You also need a secret token from your Mapbox account to [upload data](https://docs.mapbox.com/api/maps/uploads/). Your token should have the following permissions.
 
-```bash
-# The endpoint for the API to talk to auth0
-AUTH0_MANAGEMENT_API_URL=https://YOUR_TENANT_NAME.eu.auth0.com/api/v2
-# The endpoint where to get tokens for authentication
-AUTH0_TOKEN_API_URL_MANAGEMENT_API=https://YOUR_TENANT_NAME.eu.auth0.com/oauth/token
-# the identifier of the API within auth0.com
-# This is the default system API
-AUTH0_AUDIENCE_MANAGEMENT_API_AUDIENCE=https://YOUR_TENANT_NAME.eu.auth0.com/api/v2/
+* `DATASETS:WRITE`
+* `UPLOADS:READ`
+* `TILESETS:LIST`
+* `UPLOADS:LIST`
+* `TILESETS:READ`
+* `UPLOAD:WRITE`
+* `TILESETS:WRITE`
 
-AUTH0_CLIENT_SECRET_MANAGEMENT_API=SOME_SECRET
-AUTH0_CLIENT_ID_MANAGEMENT_API=SOME_CLIENT_ID
-AUTH0_AUDIENCE_FRONTEND=YOUR_APIS_AUDIENCE_???_MYSTERIOUS
-AUTH0_ISSUER=https://YOUR_TENANT_NAME.eu.auth0.com/
+In one of your repos create the file `.github/workflows/dwd-harvester.yml`. (See our current action [here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/rain.yml).)
 
-JWKS_URI=https://YOUR_TENANT_NAME.eu.auth0.com/.well-known/jwks.json
+Add the following code to that file.
+
+```yaml
+# the display name
+name: DWD Radolan Harvester
+
+# the triggers for the workflow
+on:
+  # with the workflow_dispatch you can run this manually
+  # https://docs.github.com/en/actions/reference/events-that-trigger-workflows#workflow_dispatch
+  workflow_dispatch:
+  # or run it on a schedule
+  # https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule
+  # use crontab.guru to get your cron expression right
+  # https://crontab.guru/#30_5_*_*_*
+  schedule:
+    - cron: '30 5 * * *'
+
+# the job to run
+jobs:
+  rain:
+    # The repository environment for our variables and secrets
+    # https://docs.github.com/en/actions/reference/encrypted-secrets
+    # https://docs.github.com/en/actions/reference/environments
+    # https://docs.github.com/en/actions/reference/environment-variables
+    environment: production
+    # The platform we run on
+    runs-on: ubuntu-latest
+    name: Aggregate rain data from DWD radolan
+    # The whole action is one single step
+    steps:
+      - name: Harvester
+        # Load the action from our repository.
+        uses: technologiestiftung/giessdenkiez-de-dwd-harvester@v1.2.0
+        id: harvester
+        with:
+          # The hostname of your postgres database
+          PG_SERVER: ${{ secrets.PG_SERVER }}
+          # The port of the database. Default is 5432
+          PG_PORT: ${{ secrets.PG_PORT }}
+          # The database user
+          PG_USER: ${{ secrets.PG_USER }}
+          # The users password
+          PG_PASS: ${{ secrets.PG_PASS }}
+          # The name of the database
+          PG_DB: ${{ secrets.PG_DB }}
+          # Your IAM users aceess key id
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          # Your IAM users secret key
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY}}
+          # The name of the bucket you created
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          # If you want some logging output
+          OUTPUT: 'True'
+          # Which log level to use
+          LOGGING: 'INFO'
+          # Your mapbox users name
+          MAPBOXUSERNAME: ${{ secrets.MAPBOXUSERNAME }}
+          # Your mapbox secret token
+          MAPBOXTOKEN: ${{ secrets.MAPBOXTOKEN }}
+          # Your desired tileset name (will be used in the frontend)
+          MAPBOXTILESET: ${{ secrets.MAPBOXTILESET }}
 ```
 
-You can add them using the vercel CLI as described for the database API or use the vercel backend.
-
-
-
-
+To test if this is working as desired you should run the action using the workflow_dispatch trigger from the GitHub user interface.

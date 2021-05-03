@@ -1,4 +1,3 @@
-
 You can find more detailed explanations in the APIs repository.
 
 * Login to your auth0.com account. The authorization of the API is based on [this tutorial](https://auth0.com/docs/quickstart/backend/nodejs). We are not using Express.js but the over all concept applies. The take away should be:
@@ -20,21 +19,28 @@ curl --location --request POST 'https://YOUR_AUTH0_DOMAIN.eu.auth0.com/oauth/tok
 * Login to your vercel.com account
 
 ```bash
+# Move into the api folder
 cd gdk-api
+# Use nvm to install the used Node.js version
+nvm install
+# Install all Node.js dependencies
 npm ci
 # follow the instructions
 npx vercel login
-# deploy 
+
 ```
 
-* Deploy once to setup the API (this will produce errors due to missing environment variables)
+* Deploy once to setup the API 
+  **Hint!:** This will produce errors due to missing environment variables.
 
 ```bash
+# Move into the api folder
 cd gdk-api
+# Do the initial deploy
 npx vercel
 ```
 
-* Setup your variables. Hint!: You can also do this using the UI vercel if you feel more comfortable with that.
+* Setup your variables. Hint!: You can also do this using the vercel's user interface if you feel more comfortable with that.
 
 ```bash
 # the user for the postgres db
@@ -59,13 +65,13 @@ npx vercel env add issuer
 npx vercel --prod
 ```
 
-Your API should be up and running now. Test it by making a request to
+Your API should be up and running now. Test it by making a request.
 
 ```bash
 curl --location --request GET 'https://YOUR-APIS-NAME.vercel.app//get?queryType=byage&start=1700&end=1799'
 ```
 
-To test if your authentication works try to obtain a access token like mentioned above and then make a request to 
+To test if your authentication works try to obtain a access token like mentioned above and then make a request.
 
 ```bash
 curl --location --request POST 'https://giessdenkiez-de-postgres-api.vercel.app//post' \
@@ -78,5 +84,5 @@ curl --location --request POST 'https://giessdenkiez-de-postgres-api.vercel.app/
 }'
 ```
 
-Hint!: Obtaining an access token for your API is only needed for development. The frontend application does not need to do this step. There we only pass the users token as Request Header `Authorization: Bearer YOUR_kUSERS_TOKEN` which can be retrieved for logged in users using the Auth0 Javascript SDK.
+**Hint!:** Obtaining an access token for your API is only needed for development. The frontend application does not need to do this step. There we only pass the users token as Request Header `Authorization: Bearer YOUR_kUSERS_TOKEN` which can be retrieved for logged in users using the Auth0 Javascript SDK.
 
