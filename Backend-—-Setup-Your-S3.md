@@ -50,9 +50,9 @@ To get this up and running follow these steps:
 
 ```bash
 # clone the repo
-git clone https://github.com/technologiestiftung/giessdenkiez-de-dwd-harvester.git gdk-dwd-harvester
+git clone https://github.com/technologiestiftung/giessdenkiez-de-aws-s3-terraform.git gdk-s3
 # move into the right folder 
-cd gdk-dwd-harvester/terraform/s3-bucket/
+cd gdk-s3/
 # create the secrets file based in the sample
 cp terraform.tfvars.sample terraform.tfvars
 # fill in the blanks in the file
