@@ -4,6 +4,7 @@
 
 - [General Overview](#general-overview)
 - [Prerequisites](#prerequisites)
+- [Birds Eye View (Stack)](#birds-eye-view-stack)
 
 <!-- /code_chunk_output -->
 
@@ -45,6 +46,6 @@ The instructions here are kept short. For some extended explanations see the REA
 **Hint!:** We use Terraform to maintain or infrastructure. This is optional. You can set this all up in the AWS console. Having all infrastructure as code makes it easier de develop, maintain and also to tear it down. If you like to use terraform, make sure to follow the [AWS getting started guide](https://learn.hashicorp.com/collections/terraform/aws-get-started) to setup your credentials right and understand the underlying concept.
 
 
+## Birds Eye View (Stack)
 
-
-
+![Birds eye view of the software stack plus dataflow and infrastructure](./assets/images/stack.png)
