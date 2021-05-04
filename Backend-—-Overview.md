@@ -48,4 +48,4 @@ The instructions here are kept short. For some extended explanations see the REA
 
 ## Birds Eye View (Stack)
 
-![Birds eye view of the software stack plus dataflow and infrastructure](./assets/images/stack.png)
+[![Birds eye view of the software stack plus dataflow and infrastructure](./assets/images/stack.png)](./assets/images/stack.png)
