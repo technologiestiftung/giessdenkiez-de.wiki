@@ -6,12 +6,12 @@
 
 ### [[Backend|Backend — Overview]]
 
-- [[Setup Your Database|Backend — Setup Your Database]]
-- [[Setup Your Database API|Backend — Setup Your Database API]]
-- [[Setup Your User Management API|Backend — Setup Your User Management API]]
-- [[Setup Your S3|Backend — Setup Your S3]]
-- [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
-- [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
+- [[Set up Your Database|Backend — Setup Your Database]]
+- [[Set up Your Database API|Backend — Setup Your Database API]]
+- [[Set up Your User Management API|Backend — Setup Your User Management API]]
+- [[Set up Your S3|Backend — Setup Your S3]]
+- [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
+- [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
 ### [[Frontend|Frontend — Installation and Setup]]
 

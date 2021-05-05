@@ -6,12 +6,12 @@ Welcome to the giessdenkiez-de wiki! This documentation should help you set up y
 
 ### B. [[Set up the Backend|Backend — Overview]]
 
-1. [[Setup Your Database|Backend — Setup Your Database]]
-2. [[Setup Your Database API|Backend — Setup Your Database API]]
-3. [[Setup Your User Management API|Backend — Setup Your User Management API]]
-4. [[Setup Your S3|Backend — Setup Your S3]]
-5. [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
-6. [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
+1. [[Set up Your Database|Backend — Setup Your Database]]
+2. [[Set up Your Database API|Backend — Setup Your Database API]]
+3. [[Set up Your User Management API|Backend — Setup Your User Management API]]
+4. [[Set up Your S3|Backend — Setup Your S3]]
+5. [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
+6. [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
 ### C. [[Set up the Frontend|Frontend — Installation and Setup]]
 
