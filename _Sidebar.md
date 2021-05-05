@@ -1,5 +1,9 @@
 ### [[Home]]
 
+### [[External Accounts|External Accounts — Set up Auth0]]
+- [[Set up Auth0|External Accounts — Set up Auth0]]
+- [[Set up Mapbox|External Accounts — Set up Mapbox]]
+
 ### [[Backend|Backend — Overview]]
 
 - [[Setup Your Database|Backend — Setup Your Database]]
