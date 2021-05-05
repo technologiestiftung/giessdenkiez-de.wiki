@@ -1,8 +1,8 @@
 ### [[Home]]
 
-### [[External Accounts|External Accounts — Set up Auth0]]
-- [[Set up Auth0|External Accounts — Set up Auth0]]
-- [[Set up Mapbox|External Accounts — Set up Mapbox]]
+### [[External Accounts|External Providers — Set up Auth0]]
+- [[Set up Auth0|External Providers — Set up Auth0]]
+- [[Set up Mapbox|External Providers — Set up Mapbox]]
 
 ### [[Backend|Backend — Overview]]
 
