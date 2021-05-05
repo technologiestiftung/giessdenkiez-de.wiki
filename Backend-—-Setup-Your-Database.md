@@ -33,6 +33,8 @@ We actually found AWS to be a beast to maintain. Using terraform was the first t
 
 With just a single click you can have a database. Don't go down the AWS rabbitshole if you don't have to.
 
+## Create Your Schema
+
 * Clone the API repo and move into it.
 
 ```bash
