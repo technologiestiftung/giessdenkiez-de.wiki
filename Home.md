@@ -1,22 +1,24 @@
-Welcome to the giessdenkiez-de wiki!
+Welcome to the giessdenkiez-de wiki! This documentation should help you set up your own _Gieß den Kiez_ and understand the different parts that compose it. The project is split into different repositories and separated into 2 main areas: The Backend and the Frontend. To replicate the project on your own, we recommend you proceed in the following order:
 
-## Table of Contents
+### A. [[Set up accounts for the external providers|External Providers — Set up Auth0]]
+1. [[Set up Auth0|External Providers — Set up Auth0]]
+2. [[Set up Mapbox|External Providers — Set up Mapbox]]
 
-### [[Frontend|Frontend — Installation and Setup]]
+### B. [[Set up the Backend|Backend — Overview]]
 
-- [[Setup & Installation|Frontend — Installation and Setup]]
-- [[Configuration files|Frontend — Configuration files]]
-- [[Code Structure|Frontend — Code Structure]]
-- [[Working With Data|Frontend — Working With Data]]
-- [[How it works|Frontend — How it works]]
-- [[Testing & Code Quality|Frontend — Testing and Code Quality]]
-- [[Deploying on Netlify|Frontend — Deploying with Netlify]]
+1. [[Setup Your Database|Backend — Setup Your Database]]
+2. [[Setup Your Database API|Backend — Setup Your Database API]]
+3. [[Setup Your User Management API|Backend — Setup Your User Management API]]
+4. [[Setup Your S3|Backend — Setup Your S3]]
+5. [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
+6. [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
-### [[Backend|Backend — Overview]]
+### C. [[Set up the Frontend|Frontend — Installation and Setup]]
 
-- [[Setup Your Database|Backend — Setup Your Database]]
-- [[Setup Your Database API|Backend — Setup Your Database API]]
-- [[Setup Your User Management API|Backend — Setup Your User Management API]]
-- [[Setup Your S3|Backend — Setup Your S3]]
-- [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
-- [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
+1. [[Setup & Installation|Frontend — Installation and Setup]]
+2. [[Configuration files|Frontend — Configuration files]]
+3. [[Code Structure|Frontend — Code Structure]]
+4. [[Working With Data|Frontend — Working With Data]]
+5. [[How it works|Frontend — How it works]]
+6. [[Testing & Code Quality|Frontend — Testing and Code Quality]]
+7. [[Deploying on Netlify|Frontend — Deploying with Netlify]]
