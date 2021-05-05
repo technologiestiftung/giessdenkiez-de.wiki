@@ -1,0 +1,1 @@
+On this page, we will see what an external Auth0 account is used for, how to set it up, and how to configure it.
