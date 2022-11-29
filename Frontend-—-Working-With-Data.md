@@ -8,7 +8,7 @@ Currently, there are 3 types or levels of data in this application, which we wil
 
 ## External, async data
 
-As explained by [Kent C. Dodds](https://github.com/kentcdodds) in his [Video about React State Management](https://kentcdodds.com/blog/application-state-management-with-react), managing external separately from UI state is very helpful, as it generally behaves differently, is gathered asynchronously, and needs to be cached. We agree, and therefore never treat external data the way we treat UI state.
+As explained by [Kent C. Dodds](https://github.com/kentcdodds) in his [Article about React State Management](https://kentcdodds.com/blog/application-state-management-with-react), managing external separately from UI state is very helpful, as it generally behaves differently, is gathered asynchronously, and needs to be cached. We agree, and therefore never treat external data the way we treat UI state.
 
 ### How we manage external data
 
