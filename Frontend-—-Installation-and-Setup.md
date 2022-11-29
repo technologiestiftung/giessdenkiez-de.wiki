@@ -3,7 +3,7 @@ Welcome to the frontend documentation of **Gieß Den Kiez**!
 ## Stack
 
 ### The client stack
-- **UI Framework**: [React](https://reactjs.org/)
+- **UI Framework**: [Next.js](https://nextjs.org/), a React framework
 - **State management**: A customized [Unistore](https://github.com/developit/unistore)
 - **External data management and caching**: [React Query](https://github.com/tannerlinsley/react-query)
 - **Map**: [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl)
@@ -14,7 +14,6 @@ Welcome to the frontend documentation of **Gieß Den Kiez**!
 
 ### The development stack
 - **Programming Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Build tool**: [Webpack](https://webpack.js.org/) with [babel](https://babeljs.io/)
 - **Unit testing**: [Jest](https://jestjs.io/) with [Testing Library](https://testing-library.com/)
 - **UI-components testing**: [Storybook](https://storybook.js.org/)
 - **Code linting**: [Eslint](https://eslint.org/)
@@ -35,10 +34,14 @@ npm install
 ```
 
 2. Duplicate the `.env.sample` file, name it `.env` and adapt the values accordingly
-  - `MAPBOX_API_KEY`: This is the API key that connects the map component to Mapbox. This key should start with `pk.`.
-  - `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, and `AUTH0_AUDIENCE` are related to Auth0. Follow [their documentation](https://auth0.com/docs/quickstart/spa/react) to find the relevant values.
-  - `USER_DATA_API_URL` is a wrapper around user management. Follow [this guide](FIXME) to setup.
-  - `API_ENDPOINT` is the URL of the application's API. Follow [this guide](FIXME) to setup.
+  - `NEXT_PUBLIC_MAPBOX_API_KEY`: This is the API key that connects the map component to Mapbox. This key should start with `pk.`.
+  - `NEXT_PUBLIC_MAPBOX_TREES_TILESET_URL`: The trees on the map are rendered using a vector tileset hosted on Mapbox. This variable is the URL that commonly starts with `mapbox://`
+  - `NEXT_PUBLIC_MAPBOX_TREES_TILESET_LAYER`: The aforementioned vector tileset has a layer that holds the tree data. The name of this layer is typically a string.
+  - `NEXT_PUBLIC_MAP_BOUNDING_BOX`: The bounds of the displayed map.
+  - `NEXT_PUBLIC_AUTH0_DOMAIN`, `NEXT_PUBLIC_AUTH0_CLIENT_ID`, and `NEXT_PUBLIC_AUTH0_AUDIENCE` are related to Auth0. Follow [their documentation](https://auth0.com/docs/quickstart/spa/react) to find the relevant values.
+  - `NEXT_PUBLIC_USER_DATA_API_URL` is a wrapper around user management. Follow [this guide](FIXME) to setup.
+  - `NEXT_PUBLIC_API_ENDPOINT` is the URL of the application's API. Follow [this guide](FIXME) to setup.
+  - `NEXT_TELEMETRY_DISABLED`: Disbales Next.js telemtry collection.
 
 3. Once the env variables are set, start the development server:
 ```sh
@@ -78,4 +81,4 @@ To ensure that a Pull Request is not merged with errors, we use GitHub actions t
 
 ## Deployment
 
-We are currently deploying Gieß Den Kiez on [Netlify](https://www.netlify.com/). The Netlify configuration file is called `netlify.toml` and can be found in the project's root. For more information about how to deploy to Netlify, see [this guide](https://docs.netlify.com/configure-builds/get-started/).
+We are currently deploying Gieß Den Kiez on [Vercel](https://vercel.com/). See this guide for [how to get started with deploying on Vercel](https://vercel.com/docs/concepts/get-started).

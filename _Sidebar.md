@@ -21,4 +21,4 @@
 - [[Working With Data|Frontend — Working With Data]]
 - [[How it works|Frontend — How it works]]
 - [[Testing & Code Quality|Frontend — Testing and Code Quality]]
-- [[Deploying on Netlify|Frontend — Deploying with Netlify]]
+- [[Deploying on Vercel|Frontend — Deploying with Vercel]]

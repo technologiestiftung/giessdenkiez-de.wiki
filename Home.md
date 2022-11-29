@@ -21,4 +21,4 @@ Welcome to the giessdenkiez-de wiki! This documentation should help you set up y
 4. [[Working With Data|Frontend — Working With Data]]
 5. [[How it works|Frontend — How it works]]
 6. [[Testing & Code Quality|Frontend — Testing and Code Quality]]
-7. [[Deploying on Netlify|Frontend — Deploying with Netlify]]
+7. [[Deploying on Vercel|Frontend — Deploying with Vercel]]

@@ -50,12 +50,6 @@ jobs:
         env:
           # This is necessary in order to push a commit to the repo
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Leave this line unchanged
-        # We want this action to trigger a rebuild of our site.
-        # Since we are using netlify.com we use their build hook system
-        # to trigger a rebuild.
-        # https://docs.netlify.com/configure-builds/build-hooks/
-        # You should add this as a secret to your repository.
-        # https://docs.github.com/en/actions/reference/encrypted-secrets
-      - name: Run a netlify build hook
-        run: curl -X POST -d {} ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+      - name: Run a vercel build hook
+        run: curl -X POST -d {} ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
 ```

@@ -13,7 +13,3 @@ See the `jest.config.js` file and the `src/__test__` folder for details on the c
 
 We use [Storybook](https://storybook.js.org/) to run our React components in an isolated environment that lets us easily test how they look and how they work.
 Look at the `.storybook` folder for more information on the configuration.
-
-## Snapshot testing
-
-We combine Jest and Storybook using the [`@storybook/addon-storyshots`](https://github.com/storybookjs/storybook) to do snapshot testing. This means saving the rendered HTML of our React components and comparing them with newly rendered React components to ensure that no unwished markup changes/bugs are introduced.

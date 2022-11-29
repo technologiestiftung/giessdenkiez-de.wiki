@@ -9,9 +9,7 @@ This page will try to cover the following topics:
 
 ## Routing
 
-Routing is achieved using [`react-router-dom`](https://github.com/ReactTraining/react-router#readme). The routes are defined in the `Sidebar` component, as the rest of the components (Map, Legend, etc) always remain visible.
-
-The [`react-router-dom`](https://github.com/ReactTraining/react-router#readme) has a `Provider` that provides routing context to the application. This Provider is used in the `Providers` file.
+Routing is achieved using [Next.js routes](https://nextjs.org/docs/routing/introduction). The routes are defined in the `pages` folder where each file corresponds to one available route.
 
 ## Layout & Styling
 
