@@ -1,7 +1,7 @@
 Welcome to the giessdenkiez-de wiki! This documentation should help you set up your own _Gieß den Kiez_ and understand the different parts that compose it. The project is split into different repositories and separated into 2 main areas: The Backend and the Frontend. To replicate the project on your own, we recommend you proceed in the following order:
 
 ## This Documentation is highly outdated. Please contact us!
-**We currently don’t use any Auth0 and AWS services anymore. Instead, we recently migrated the trees data, the authentification and the user data to [Supabase](https://app.supabase.com/).**
+**We currently not using any Auth0 and AWS services anymore. Instead, we recently migrated the trees data, the authentification and the user data to [Supabase](https://app.supabase.com/).**
 
 ![](assets/images/wip.png)
 
