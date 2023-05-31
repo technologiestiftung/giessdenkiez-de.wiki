@@ -1,6 +1,13 @@
 Welcome to the giessdenkiez-de wiki! This documentation should help you set up your own _Gieß den Kiez_ and understand the different parts that compose it. The project is split into different repositories and separated into 2 main areas: The Backend and the Frontend. To replicate the project on your own, we recommend you proceed in the following order:
 
+## This Documentation is highly outdated. Please contact us!
+
+![](assets/images/wip.png)
+
+We are in the process of updating it
+
 ### A. [[Set up accounts for the external providers|External Providers — Set up Auth0]]
+
 1. [[Set up Auth0|External Providers — Set up Auth0]]
 2. [[Set up Mapbox|External Providers — Set up Mapbox]]
 
