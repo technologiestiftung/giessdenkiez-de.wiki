@@ -12,7 +12,7 @@
 - [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
 - [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
-### [[Backend|Legacy]]
+### [[Legacy Backend|Backend - Legacy]]
 - [[Set up Your S3|Backend — Setup Your S3]]
 
 ### [[Frontend|Frontend — Installation and Setup]]
