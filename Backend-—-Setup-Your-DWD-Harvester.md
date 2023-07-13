@@ -64,7 +64,7 @@ jobs:
     steps:
       - name: Harvester
         # Load the action from our repository.
-        uses: technologiestiftung/giessdenkiez-de-dwd-harvester@v1.2.0
+        uses: technologiestiftung/giessdenkiez-de-dwd-harvester@v2.0.0
         id: harvester
         with:
           # The hostname of your postgres database
@@ -77,12 +77,12 @@ jobs:
           PG_PASS: ${{ secrets.PG_PASS }}
           # The name of the database
           PG_DB: ${{ secrets.PG_DB }}
-          # Your IAM users aceess key id
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          # Your IAM users secret key
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY}}
-          # The name of the bucket you created
-          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          # The base URL of Supabase
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          # The Supabase bucket name
+          SUPABASE_BUCKET_NAME: ${{ vars.SUPABASE_DATA_ASSETS_BUCKET }}
+          # The Supabase service role key to access the bucket
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # If you want some logging output
           OUTPUT: 'True'
           # Which log level to use
