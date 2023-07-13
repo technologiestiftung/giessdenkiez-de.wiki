@@ -7,6 +7,12 @@ The DWD harvester is Python script packed as a docker image that can be run as a
 * Generate vector tiles on Mapbox for mobile usage
 * Push the generated data to Supabase storage
 
+Refer to the following diagram to understand the relationship between Frontend, Backend and the DWD Harvester. We are aware that this is overly complex and should be simplified. It grew historically into this.
+
+
+![gdk_dwd_final](https://github.com/technologiestiftung/giessdenkiez-de/assets/10830180/d7a97567-91d2-466d-86ba-4d88ada9d8f4)
+
+
 You will have to update the sourcecode with a shapefile of your city to collect rain data for cities other then Berlin. How to do that can be found in the section `<<<<<<<<<<<<INSERT LINK HERE>>>>>>>>>>>>`.
 
 You will also have to create an environment and some encrypted repo secrets.
