@@ -1,6 +1,6 @@
 The Pumps Harvester is also Python script, packed as an Docker image that is run as a GitHub action from our giessdenkiez-de repository. See our [current active action here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml). It harvests pumps data from OSM and outputs the harvested file. Subsequently, for our use case, the harvested pumps data is pushed to Supabase storage.
 
-Refer to the following diagram to understand the relationship between Frontend, Backend and the OSM Harvester:
+Refer to the following diagram to understand the relationship between Frontend, Backend and the OSM Harvester. We are aware that this is overly complex and should be simplified. It grew historically into this.
 
 ![gdk_pumps_final_final](https://github.com/technologiestiftung/giessdenkiez-de/assets/10830180/76105f34-d10d-4d28-aaea-dec9fcf418b7)
 
