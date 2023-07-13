@@ -5,7 +5,7 @@ The DWD harvester is Python script packed as a docker image that can be run as a
 * Generate a geojson file with the rain grid
 * Generate a csv with the trees and the rain sum of the last 30 days
 * Generate vector tiles on Mapbox for mobile usage
-
+* Push the generated data to Supabase storage
 
 You will have to update the sourcecode with a shapefile of your city to collect rain data for cities other then Berlin. How to do that can be found in the section `<<<<<<<<<<<<INSERT LINK HERE>>>>>>>>>>>>`.
 
