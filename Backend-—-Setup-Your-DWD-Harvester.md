@@ -33,6 +33,8 @@ In one of your repos create the file `.github/workflows/dwd-harvester.yml`. (See
 
 Add the following code to that file.
 
+See [https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/rain.yml](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/rain.yml) for reference.
+
 ```yaml
 # the display name
 name: DWD Radolan Harvester
