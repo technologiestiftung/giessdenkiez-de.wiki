@@ -8,12 +8,12 @@
 
 - [[Set up Your Database|Backend — Setup Your Database]]
 - [[Set up Your Database API|Backend — Setup Your Database API]]
-- [[Set up Your User Management API|Backend — Setup Your User Management API]]
 - [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
 - [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
 ### [[Legacy Backend|Backend - Legacy]]
 - [[Set up Your S3|Backend — Setup Your S3]]
+- [[Set up Your User Management API|Backend — Setup Your User Management API]]
 
 ### [[Frontend|Frontend — Installation and Setup]]
 
