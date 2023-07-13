@@ -1,5 +1,10 @@
 The Pumps Harvester is also Python script, packed as an Docker image that is run as a GitHub action from our giessdenkiez-de repository. See our [current active action here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml).
 
+Refer to the following diagram to understand the relationship between Frontend, Backend and the OSM Harvester:
+
+![gdk_pumps (1)](https://github.com/technologiestiftung/giessdenkiez-de/assets/10830180/62ec1667-50c9-4fdc-8d42-41fa66936704)
+
+
 In the example below we  omit all comments that are the same as in the DWD harvester example. Create the file `.github/workflows/pumps-harvester.yml` and add the following code to it.
 
 See [https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml) for reference.
