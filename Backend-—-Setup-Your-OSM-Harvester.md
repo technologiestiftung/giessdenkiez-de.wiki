@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v2
         # Use the custom action from our repository
       - name: Pumps data generate step
-        uses: technologiestiftung/giessdenkiez-de-osm-pumpen-harvester@v1.2.3
+        uses: technologiestiftung/giessdenkiez-de-osm-pumpen-harvester@v1.4.1
         id: pumps
         # The file where we want to write to
         with:
@@ -32,24 +32,37 @@ jobs:
       # This step is just for showing how to pass strings around
       - name: File output
         run: echo "The file was written to ${{ steps.pumps.outputs.file }}"
-        # Next we want to add this to our version control again.
-        # Let's use an existing action for that.
-        # https://github.com/marketplace/actions/add-commit?version=v4.4.0
-        # See the actions README for further details
-      - name: Add & Commit
-        uses: EndBug/add-and-commit@v4.4.0
-        with:
-          add: public/data
-          # This will be set as the author of the commit.
-          # you can add any name and email.
-          # We suggest to use one that really exists.
-          author_name: tsboter
-          author_email: roboter@tsb-berlin.de
-          # The commit message
-          message: 'Update ${{ steps.pumps.outputs.file }} via workflow'
-        env:
-          # This is necessary in order to push a commit to the repo
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Leave this line unchanged
-      - name: Run a vercel build hook
-        run: curl -X POST -d {} ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+      # Push the harvested file to Supabase storage
+      - name: Upload file to supabase
+        run: |
+          getStatusCode=$(curl -s -o /dev/null -w "%{http_code}" \
+            -X GET \
+            ${{ vars.SUPABASE_URL }}/storage/v1/object/info/public/${{ vars.SUPABASE_DATA_ASSETS_BUCKET }}/pumps.geojson)
+          if [ "$getStatusCode" = "200" ]; then
+            putStatusCode=$(curl -s -o /dev/null -w "%{http_code}" \
+              -X PUT \
+              -H "Authorization: Bearer ${{ secrets.SUPABASE_ACCESS_TOKEN }}" \
+              -H "Content-Type: application/geo+json" \
+              -d "@${{ steps.pumps.outputs.file }}" \
+              ${{ vars.SUPABASE_URL }}/storage/v1/object/${{ vars.SUPABASE_DATA_ASSETS_BUCKET }}/pumps.geojson)
+            if [ "$putStatusCode" = "200" ]; then
+              echo "Uploading to Supabase successful"
+            else
+              echo "Uploading to Supabase failed"
+              exit 1
+            fi
+          else
+            postStatusCode=$(curl -s -o /dev/null -w "%{http_code}" \
+              -X POST \
+              -H "Authorization: Bearer ${{ secrets.SUPABASE_ACCESS_TOKEN }}" \
+              -H "Content-Type: application/geo+json" \
+              -d "@${{ steps.pumps.outputs.file }}" \
+              ${{ vars.SUPABASE_URL }}/storage/v1/object/${{ vars.SUPABASE_DATA_ASSETS_BUCKET }}/pumps.geojson)
+            if [ "$postStatusCode" = "200" ]; then
+              echo "Uploading to Supabase successful"
+            else
+              echo "Uploading to Supabase failed"
+              exit 1
+            fi
+          fi
 ```
