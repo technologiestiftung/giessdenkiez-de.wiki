@@ -2,6 +2,8 @@ After you've set up your Supabase Account, you'll need to configure your Supabas
 
 We highly recommend to use the Supabse CLI to facilitate working with Supbase. Of course you can also work directly with Supabase Studio in the browser. However, this might not be reproducable and thus is prone to errors and not very developer friendly. Thus, we use Docker to run Supabase locally to first edit our Backend locally, before we migrate/push it to our remote Supabase instance.
 
+## Use Supabase CLI for tree data and migrations
+
 1.  Install the supbase CLI running `npm i supabase --save-dev`
 2. open your favoured developer console and navigate to your fork of the [Gieß den Kiez API Repo](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api)
 3. run `npm ci` to install dependencies
@@ -15,3 +17,11 @@ We highly recommend to use the Supabse CLI to facilitate working with Supbase. O
 9. run `supabase db push` to push your local changes to your remote Supbase project.
 
 💡 We highly recommend to use transform the tree data into the current Gieß den Kiez data structure to avoid customization for the Frontend. However, if you like to use a customized DB schema, please read about Supbase migrations to keep track of your changes: [`$ subase db diff`](https://supabase.com/docs/reference/cli/supabase-db-diff)
+
+## Use Supabase Studio for Storage
+_Gieß den Kiez_ uses Supabase Storage to store two files:
+- pumps.geojson
+- weather_light.geojson
+
+In ordern to Setup the DWD (weather data) Harvester and the OSM Pumps Harvester, you'll first need to **activate Supabase Storage**. Therefore, navigate to your Supabase project and click on _Storage_ in the sidebar. Create a new folder called `data_assets`. That's it! 🎉
+You'll need the storage, once you will configure the GitHub Actions of the [DWD Harvester Repository](https://github.com/technologiestiftung/giessdenkiez-de-dwd-harvester) and the [OSM Pumps Repository](https://github.com/technologiestiftung/giessdenkiez-de-osm-pumpen-harvester).
