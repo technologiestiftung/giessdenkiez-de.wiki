@@ -14,8 +14,8 @@ First and foremost, we encourage you to setup a **GitHub Account to fork all our
 
 ### B. [[Set up the Backend|Backend — Overview]]
 
-1. [[Set up Your Supabase|Backend — Setup Supabase]]
-2. [[Deploy your Vercel API]]
+1. [[Configure Supabase|Backend-—-Configure-Supabase]]
+2. [[Deploy your Vercel API|Backend-—-Deploy-Your-Vercel-API]]
 3. [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
 4. [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
