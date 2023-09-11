@@ -8,9 +8,9 @@ First and foremost, we encourage you to setup a **GitHub Account to fork all our
 
 
 To make Gieß den Kiez work properly, you need to set up accounts at the following external providers:
-1. [[Set up Mapbox|External Providers — Set up Mapbox]]
-2. [[Set up Vercel|External Providers — Set up Vercel]]
-3. [[Set up Supabase|External Providers — Set up Supabase]]
+1. [[Set up Mapbox|External Providers — Setup Mapbox]]
+2. [[Set up Vercel|External Providers — Setup Vercel]]
+3. [[Set up Supabase|External Providers — Setup Supabase]]
 
 **Since early summer 2023, we are not using any Auth0 and AWS services anymore. Instead, we migrated the trees data, the authentification and the user data to [Supabase](https://app.supabase.com/).**
 
@@ -18,10 +18,10 @@ To make Gieß den Kiez work properly, you need to set up accounts at the followi
 
 1. [[Configure Supabase|Backend-—-Configure-Supabase]]
 2. [[Deploy your Vercel API|Backend-—-Deploy-Your-Vercel-API]]
-3. [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
-4. [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
+3. [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
+4. [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
-### C. [[Set up the Frontend|Frontend — Installation and Setup]]
+### C. [[Setup the Frontend|Frontend — Installation and Setup]]
 
 1. [[Setup & Installation|Frontend — Installation and Setup]]
 2. [[Configuration files|Frontend — Configuration files]]
