@@ -3,9 +3,11 @@
 
 Welcome to Gieß den Kiez Wiki! This documentation should help you **set up your own Gieß den Kiez** and understand the different parts that compose it. The project is split into **four different repositories** and separated into 2 main areas: The Backend (including the two Harvesters) and the Frontend. To replicate the project on your own, we recommend you proceed in the following order:
 
-### A. Set up accounts for the external providers
+### A. Set up Accounts
 First and foremost, we encourage you to setup a **GitHub Account to fork all our repositories** and work up-stream. Doing so, you can pull the latest improvements from our App and while we can also get the latest improvements from your side. Follow the spirit of the open source community and work open 👾
 
+
+To make Gieß den Kiez work properly, you need to set up accounts at the following external providers:
 1. [[Set up Mapbox|External Providers — Set up Mapbox]]
 2. [[Set up Vercel|External Providers — Set up Vercel]]
 3. [[Set up Supabase|External Providers — Set up Supabase]]
