@@ -8,9 +8,9 @@ First and foremost, we encourage you to setup a **GitHub Account to fork all our
 
 
 To make Gieß den Kiez work properly, you need to set up accounts at the following external providers:
-1. [[Set up Mapbox|External Providers — Setup Mapbox]]
-2. [[Set up Vercel|External Providers — Setup Vercel]]
-3. [[Set up Supabase|External Providers — Setup Supabase]]
+1. [[Setup Mapbox|External Providers — Setup Mapbox]]
+2. [[Setup Vercel|External Providers — Setup Vercel]]
+3. [[Setup Supabase|External Providers — Setup Supabase]]
 
 **Since early summer 2023, we are not using any Auth0 and AWS services anymore. Instead, we migrated the trees data, the authentification and the user data to [Supabase](https://app.supabase.com/).**
 
