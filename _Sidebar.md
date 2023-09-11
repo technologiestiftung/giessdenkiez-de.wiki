@@ -1,9 +1,9 @@
 ### [[Home]]
 
 ### [[External Accounts|External Providers — Set up Auth0]]
-- [[Set up Mapbox|External Providers — Set up Mapbox]]
-- [[Set up Vercel|External Providers — Set up Vercel]]
-- [[Set up Supabase|External Providers — Set up Supabase]]
+- [[Setup Mapbox|External Providers — Setup Mapbox]]
+- [[Setup Vercel|External Providers — Setup Vercel]]
+- [[Setup Supabase|External Providers — Setup Supabase]]
 
 ### [[Backend|Backend — Overview]]
 
