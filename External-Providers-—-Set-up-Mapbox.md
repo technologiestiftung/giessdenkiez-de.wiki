@@ -17,4 +17,7 @@ On this page, we will see what an external Mapbox account is used for, how to se
 
 That's it. You should now have all you need from Mapbox to [[configure the Frontend|Frontend — Installation and Setup]].
 
+## Nice to know
+You can create your own map layout to give your applivation an individuals touch. ✨ Doing so, you can customize map assets like the color of the basemap and single parts like e.g. waterways, the look and feel of icons, fonts, and much more. 
 
+In your Mapbox Account, navigate to Studio and click on **New Style**. Create your customized map style and save it. You should now be able to copy the **Style URL** and place it accordingly in the Frontend code. The Frontend uses the map style of the Technology Foundation by default. If you want to replace this style, you need to replace `mapStyle='mapbox://styles/technologiestiftung/ckke3kyr00w5w17mytksdr3ro'` in the `TreesMap.tsx` accordingly.
