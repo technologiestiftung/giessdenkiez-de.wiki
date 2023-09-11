@@ -15,7 +15,7 @@ Next, find out how to add [custom domains on Vercel](https://vercel.com/docs/con
 We also need to tell Mapbox to allow our new URL to load our Mapbox basemap and tilesets.
 
 1. Log into your [Mapbox Account](https://www.mapbox.com/) and click on your _Gieß den Kiez_ project.
-2. Copy the fresh URL of your Netlify site, and add it to the allowlist of URLs. Otherwise, Mapbox won't load the tiles.
+2. Copy the fresh URL of your Vercel site, and add it to the allowlist of URLs. Otherwise, Mapbox won't load the tiles.
 3. Save. You should now see the map loading when reloading the page. Note that it might take a while before the new permissions apply.
 
 Perfect. Everything should now work just fine.
