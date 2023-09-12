@@ -36,8 +36,6 @@ To make Gieß den Kiez work properly, you need to set up accounts at the followi
 
 Until early summer 2023, the project was using Auth0 and Terraform to setup the Backend using several AWS services. This was not proven to be developer friendly which is thy we migrated the while bacend to Supabase. However, the provide the following, deprecated wiki pages to understand the former setup and code.
 
-❌ [[Set up Auth0|External Providers — Set up Auth0]]
-
 ❌ [[Set up Your Database|Backend — Setup Your Database]]
 
 ❌ [[Set up Your Database API|Backend — Setup Your Database API]]
