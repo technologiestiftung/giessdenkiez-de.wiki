@@ -4,8 +4,8 @@ On this page, we are looking at how to deploy _Gieß den Kiez_ on Vercel. For th
 2. Log into Vercel and click on **"Add new project"**
 3. Select **GitHub** as your Git provider and select your _Gieß den Kiez_ fork.
 4. Click on "Environment Variables" and fill in the [required environment variables](https://github.com/technologiestiftung/giessdenkiez-de/wiki/Frontend-%E2%80%93-Installation-&-Setup#getting-started)
-> - see the `.env.example` in the Repository for details or
-> - see the documentation at [[Setup Vercel|External-Providers-—-Set-up-Vercel]] for details
+   > - see the `.env.example` in the Repository for details or
+   > - see the documentation at [[Setup Vercel|External-Providers-—-Set-up-Vercel]] for details
 5. Click on **Deploy**
 
 You successfully deployed your own _Gieß den Kiez_!

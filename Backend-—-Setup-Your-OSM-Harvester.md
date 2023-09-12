@@ -2,10 +2,9 @@ The Pumps Harvester is also Python script, packed as an Docker image that is run
 
 Refer to the following diagram to understand the relationship between Frontend, Backend and the OSM Harvester. We are aware that this is overly complex and should be simplified. It grew historically into this.
 
-![gdk_pumps_final_final](https://github.com/technologiestiftung/giessdenkiez-de/assets/10830180/76105f34-d10d-4d28-aaea-dec9fcf418b7)
+![gdk_pumps_final_final](/assets/images/osm-harvester-flow-chart.jpg)
 
-
-In the example below we  omit all comments that are the same as in the DWD harvester example. Create the file `.github/workflows/pumps-harvester.yml` and add the following code to it.
+In the example below we omit all comments that are the same as in the DWD harvester example. Create the file `.github/workflows/pumps-harvester.yml` and add the following code to it.
 
 See [https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml) for reference.
 
@@ -15,7 +14,7 @@ name: Pumps CI
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 4 * * 0'
+    - cron: "0 4 * * 0"
 
 jobs:
   pumps:
@@ -32,8 +31,8 @@ jobs:
         id: pumps
         # The file where we want to write to
         with:
-          outfile-path: 'public/data/pumps.geojson'
-      # Use the output from the `pumps` 
+          outfile-path: "public/data/pumps.geojson"
+      # Use the output from the `pumps`
       # This step is just for showing how to pass strings around
       - name: File output
         run: echo "The file was written to ${{ steps.pumps.outputs.file }}"

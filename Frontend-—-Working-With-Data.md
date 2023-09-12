@@ -19,30 +19,32 @@ We use the excellent library [React Query](https://github.com/tannerlinsley/reac
 We mentioned above that we create custom hooks. We do that to be able to access external data from anywhere in the application, without caring about how and when the data is fetched.
 
 Example hook:
+
 ```tsx
 type ItemsType = any[] | undefined;
 
 const reactQueryOptions = {
-  staleTime: Infinity,          // Per example, fetch once and never again, as the query is never stale 
-  refetchOnWindowFocus: false,  // Per example, disable the default of refetching when focussing window
-};  
+	staleTime: Infinity, // Per example, fetch once and never again, as the query is never stale
+	refetchOnWindowFocus: false, // Per example, disable the default of refetching when focussing window
+};
 
 const useItems = () => {
-  const { data: items, error } = useQuery<ItemsType[], Error>(
-    "items",                    // Unique key used to gather cached data
-    asynchronouslyFetchItems,   // Async function fetching the data
-    reactQueryOptions           // Options describing when and how to refetch and chache the data
-  );
-  return { error, items };
+	const { data: items, error } = useQuery<ItemsType[], Error>(
+		"items", // Unique key used to gather cached data
+		asynchronouslyFetchItems, // Async function fetching the data
+		reactQueryOptions, // Options describing when and how to refetch and chache the data
+	);
+	return { error, items };
 };
 ```
 
 Example usage:
+
 ```tsx
 const MyCustomComponent: FC = () => {
-  const { items, error } = useItems();
-  if (!error && !items) return "Loading items...";
-  return <div>Items: {items.length}</div>;
+	const { items, error } = useItems();
+	if (!error && !items) return "Loading items...";
+	return <div>Items: {items.length}</div>;
 };
 ```
 
@@ -52,25 +54,27 @@ One would be tempted to put every piece of state in the global state. However, t
 
 ## The (un)avoidable: Global UI state
 
-As you must have thought by now, there are some scenarios where a piece of state needs to be available anywhere in the codebase. In these cases, and if you really can't avoid it, use the Unistore state. 
+As you must have thought by now, there are some scenarios where a piece of state needs to be available anywhere in the codebase. In these cases, and if you really can't avoid it, use the Unistore state.
 
 Unistore is a custom redux implementation that is slightly easier to reason about. It also consists of a store and actions but hides most of redux's boilerplate into a more convenient API.
 
 Two custom hooks are provided to work with the Unistore state:
+
 - `useStoreState`, to which must be provided the required state key.
 - `useActions`, which returns an object containing all the store's actions.
 
 As you can imagine, the first one is for state consumption, and the second one for altering the state.
 
 Example:
+
 ```tsx
 const SidebarToggle: FC = () => {
-  const isSidebarOpened = useStoreState("isSidebarOpened");
-  const { toggleSidebar } = useActions();
-  return (
-    <button onClick={toggleSidebar}>
-      {isSidebarOpened ? "Open" : "Close"}
-    </button>
-  );
+	const isSidebarOpened = useStoreState("isSidebarOpened");
+	const { toggleSidebar } = useActions();
+	return (
+		<button onClick={toggleSidebar}>
+			{isSidebarOpened ? "Open" : "Close"}
+		</button>
+	);
 };
 ```

@@ -1,6 +1,7 @@
 On this page, we will talk about the business logic of the app, which are the main components and how is everything wired together.
 
 This page will try to cover the following topics:
+
 - **Routing**: How is page navigation achieved
 - **Layout & Styling**: What are the core layout components and global styles
 - **The Map**: How is the Map rendered and how does it work?
@@ -13,13 +14,14 @@ Routing is achieved using [Next.js routes](https://nextjs.org/docs/routing/intro
 
 ## Layout & Styling
 
-Layouting and Styling is achieved using [`styled-components`](https://github.com/styled-components/styled-components), a CSS-in-JS library that creates scoped, styled React wrappers. 
+Layouting and Styling is achieved using [`styled-components`](https://github.com/styled-components/styled-components), a CSS-in-JS library that creates scoped, styled React wrappers.
 
-### Global- & Library-Styles 
+### Global- & Library-Styles
 
 Those are placed in the `assets` folder:
-- `Global.tsx`: The **Gieß Den Kiez** global styles 
-- `RCSliderStyles`, `MapboxStyleOverride`, etc. include CSS that is required for external libaries to display correctly
+
+- `Global.tsx`: The **Gieß Den Kiez** global styles
+- `RCSliderStyles`, `MapboxStyleOverride`, etc. include CSS that is required for external libraries to display correctly
 
 The `GlobalStyles` component is rendered in the `Providers` file.
 
@@ -28,14 +30,15 @@ The `GlobalStyles` component is rendered in the `Providers` file.
 See the [`styled-components` documentation](https://styled-components.com/docs/basics#getting-started) to see how to write Styled Components.
 
 Example:
+
 ```tsx
 const SidebarTitle = styled.h2`
-  font-size: ${p => p.theme.fontSizeXxl};
-  font-weight: bold;
-  padding: 20px 0 10px;
-  margin: 0;
-  box-sizing: border-box;
-  display: block;
+	font-size: ${(p) => p.theme.fontSizeXxl};
+	font-weight: bold;
+	padding: 20px 0 10px;
+	margin: 0;
+	box-sizing: border-box;
+	display: block;
 `;
 ```
 
@@ -47,9 +50,10 @@ const SidebarTitle = styled.h2`
 
 ### The Map
 
-The `Map` is a React component that uses [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) to render a [Mapbox](https://www.mapbox.com/) map. 
+The `Map` is a React component that uses [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) to render a [Mapbox](https://www.mapbox.com/) map.
 
 Here a few duties of the Map component:
+
 - Configure the Mapbox base-map styles
 - Generate GeoJson layers to pass down to the relevant [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl) components.
 - Adapt the GeoJson layers based on current filters (By altering the styles of the GeoJson features).
@@ -69,6 +73,7 @@ The `Map` component is rendered in the `App` file.
 The `Sidebar` component is a React component in which the routing takes place. Each `Sidebar` route is wrapped by a `SidebarWrapper` component that sets basic common styles and layout for all pages. It has basic styles showing/positioning the shadowed white background and the close button.
 
 There are 4 main routes:
+
 - `/about`: Displays information about the project as well as the FAQ
 - `/search`: Displays the full-text search as well as the filters
 - `/profile`: Displays profile information when logged in and a login link when logged out

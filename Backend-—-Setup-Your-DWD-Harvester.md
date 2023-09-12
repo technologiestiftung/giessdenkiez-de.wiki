@@ -1,39 +1,34 @@
 The DWD harvester is Python script packed as a docker image that can be run as a GitHub action on a schedule. It will:
 
-* Pull radolan data from the DWDs server
-* Stencil this data to only get the rain data from Berlin
-* Generate a geojson file with the rain grid
-* Generate a csv with the trees and the rain sum of the last 30 days
-* Generate vector tiles on Mapbox for mobile usage
-* Push the generated data to Supabase storage
+- Pull radolan data from the DWDs server
+- Stencil this data to only get the rain data from Berlin
+- Generate a geojson file with the rain grid
+- Generate a csv with the trees and the rain sum of the last 30 days
+- Generate vector tiles on Mapbox for mobile usage
+- Push the generated data to Supabase storage
 
 Refer to the following diagram to understand the relationship between Frontend, Backend and the DWD Harvester. We are aware that this is overly complex and should be simplified. It grew historically into this.
 
+![gdk_dwd_final](/assets/images/dwd-harvester-flow-chart.jpg)
 
-![gdk_dwd_final](https://github.com/technologiestiftung/giessdenkiez-de/assets/10830180/d7a97567-91d2-466d-86ba-4d88ada9d8f4)
-
-
-You will have to update the sourcecode with a shapefile of your city to collect rain data for cities other then Berlin. How to do that can be found in the section `<<<<<<<<<<<<INSERT LINK HERE>>>>>>>>>>>>`.
+You will have to update the source code with a shape file of your city to collect rain data for cities other then Berlin. See the detailed documentation in the DWD harvester repository.
 
 You will also have to create an environment and some encrypted repo secrets.
 
-* https://docs.github.com/en/actions/reference/environments
-* https://docs.github.com/en/actions/reference/encrypted-secrets
-* https://docs.github.com/en/actions/reference/environment-variables
+- https://docs.github.com/en/actions/reference/environments
+- https://docs.github.com/en/actions/reference/encrypted-secrets
+- https://docs.github.com/en/actions/reference/environment-variables
 
-We are running this from the giessdenkiez-de repository where the frontend is located. 
-
-You should setup a [dedicated AWS IAM user with programmatic access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html) that has access to at least this one S3 bucket. 
-
+We are running this from the giessdenkiez-de repository where the frontend is located.
 You also need a secret token from your Mapbox account to [upload data](https://docs.mapbox.com/api/maps/uploads/). Your token should have the following permissions.
 
-* `DATASETS:WRITE`
-* `UPLOADS:READ`
-* `TILESETS:LIST`
-* `UPLOADS:LIST`
-* `TILESETS:READ`
-* `UPLOAD:WRITE`
-* `TILESETS:WRITE`
+- `DATASETS:WRITE`
+- `UPLOADS:READ`
+- `TILESETS:LIST`
+- `UPLOADS:LIST`
+- `TILESETS:READ`
+- `UPLOAD:WRITE`
+- `TILESETS:WRITE`
 
 In one of your repos create the file `.github/workflows/dwd-harvester.yml`. (See our current action [here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/rain.yml).)
 
@@ -55,7 +50,7 @@ on:
   # use crontab.guru to get your cron expression right
   # https://crontab.guru/#30_5_*_*_*
   schedule:
-    - cron: '30 5 * * *'
+    - cron: "30 5 * * *"
 
 # the job to run
 jobs:
@@ -92,9 +87,9 @@ jobs:
           # The Supabase service role key to access the bucket
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # If you want some logging output
-          OUTPUT: 'True'
+          OUTPUT: "True"
           # Which log level to use
-          LOGGING: 'INFO'
+          LOGGING: "INFO"
           # Your mapbox users name
           MAPBOXUSERNAME: ${{ secrets.MAPBOXUSERNAME }}
           # Your mapbox secret token
