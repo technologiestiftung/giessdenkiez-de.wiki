@@ -4,24 +4,25 @@
 Welcome to Gieß den Kiez Wiki! This documentation should help you **set up your own Gieß den Kiez** and understand the different parts that compose it. The project is split into **four different repositories** and separated into 2 main areas: The Backend (including the two Harvesters) and the Frontend. To replicate the project on your own, we recommend you proceed in the following order:
 
 ### A. Set up Accounts
-First and foremost, we encourage you to setup a **GitHub Account to fork all our repositories** and work up-stream. Doing so, you can pull the latest improvements from our App and while we can also get the latest improvements from your side. Follow the spirit of the open source community and work open 👾
 
+First and foremost, we encourage you to setup a **GitHub Account to fork all our repositories** and work on your own version of Gieß den Kiez. By doing so, you can pull the latest improvements from our upstream repository while we can keep the latest improvements from your side. Follow the spirit of the open source community and work open 👾
 
 To make Gieß den Kiez work properly, you need to set up accounts at the following external providers:
+
 1. [[Setup Mapbox|External Providers — Setup Mapbox]]
 2. [[Setup Vercel|External Providers — Setup Vercel]]
 3. [[Setup Supabase|External Providers — Setup Supabase]]
 
-**Since early summer 2023, we are not using any Auth0 and AWS services anymore. Instead, we migrated the trees data, the authentification and the user data to [Supabase](https://app.supabase.com/).**
+**Since early summer 2023, we are not using any Auth0 and AWS services anymore. Instead, we migrated the trees data, the authentification and the user data to [Supabase](https://supabase.com/).**
 
-### B. [[Set up the Backend|Backend — Overview]]
+### B. Set up the Backend
 
 1. [[Configure Supabase|Backend-—-Configure-Supabase]]
 2. [[Deploy your Vercel API|Backend-—-Deploy-Your-Vercel-API]]
 3. [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
 4. [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
-### C. [[Setup the Frontend|Frontend — Installation and Setup]]
+### C. Setup the Frontend
 
 1. [[Setup & Installation|Frontend — Installation and Setup]]
 2. [[Configuration files|Frontend — Configuration files]]
@@ -32,6 +33,7 @@ To make Gieß den Kiez work properly, you need to set up accounts at the followi
 7. [[Deploying on Vercel|Frontend — Deploying with Vercel]]
 
 ### Deprecated
+
 Until early summer 2023, the project was using Auth0 and Terraform to setup the Backend using several AWS services. This was not proven to be developer friendly which is thy we migrated the while bacend to Supabase. However, the provide the following, deprecated wiki pages to understand the former setup and code.
 
 ❌ [[Set up Auth0|External Providers — Set up Auth0]]
