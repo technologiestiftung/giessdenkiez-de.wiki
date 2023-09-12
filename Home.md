@@ -44,4 +44,4 @@ Until early summer 2023, the project was using Auth0 and Terraform to setup the 
 
 ❌ [[Set up Your User Management API|deprecated/Backend — Setup Your User Management API]]
 
-❌ [[Set up Your S3|deprecated/Backend — Setup Your S3]]
+❌ [Set up Your S3](deprecated/Backend-—-Setup-Your-S3.md)
