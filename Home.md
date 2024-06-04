@@ -3,10 +3,10 @@
 
 Welcome to Gieß den Kiez Wiki! This documentation should help you **set up your own Gieß den Kiez** and understand the different parts that compose it. The project is split into **four different repositories**, roughly organised in Backend, Frontend and Data Harvesters.
 
-- Frontend: https://github.com/technologiestiftung/giessdenkiez-de
-- Backend / Database: https://github.com/technologiestiftung/giessdenkiez-de-postgres-api
-- DWD Harvester: https://github.com/technologiestiftung/giessdenkiez-de-dwd-harvester
-- Pumpen Harvester: https://github.com/technologiestiftung/giessdenkiez-de-osm-pumpen-harvester
+- [Frontend](https://github.com/technologiestiftung/giessdenkiez-de)
+- [Backend / Database](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api)
+- [DWD Harvester](https://github.com/technologiestiftung/giessdenkiez-de-dwd-harvester)
+- [Pumpen Harvester](https://github.com/technologiestiftung/giessdenkiez-de-osm-pumpen-harvester)
 
 We advise to read the READMEs of the above repositories in addition to this Wiki. To replicate the project on your own, we recommend you proceed in the following order:
 
