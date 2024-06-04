@@ -17,7 +17,6 @@ To make Gieß den Kiez work properly, you need to set up accounts at the followi
 ### B. Set up the Backend
 
 1. [[Configure Supabase|Backend-—-Configure-Supabase]]
-2. [[Deploy your Vercel API|Backend-—-Deploy-Your-Vercel-API]]
 3. [[Setup Your DWD Harvester|Backend — Setup Your DWD Harvester]]
 4. [[Setup Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
