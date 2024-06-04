@@ -41,3 +41,5 @@ Until early summer 2023, the project was using Auth0 and Terraform to setup the 
 ❌ [[Set up Your User Management API|Backend — Setup Your User Management API]]
 
 ❌ [[Set up Your S3|Backend — Setup Your S3]]
+
+❌ [[Set up Vercel|External-Providers - Setup-Vercel]]
