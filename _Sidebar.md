@@ -3,13 +3,11 @@
 ### External Accounts
 
 - [[Setup Mapbox|External Providers — Setup Mapbox]]
-- [[Setup Vercel|External Providers — Setup Vercel]]
 - [[Setup Supabase|External Providers — Setup Supabase]]
 
 ### Backend
 
 - [[Configure Supabase|Backend-—-Configure-Supabase]]
-- [[Deploy Your Vercel API|Backend-—-Deploy-Your-Vercel-API]]
 - [[Set up Your DWD Harvester|Backend — Setup Your DWD Harvester]]
 - [[Set up Your OSM Harvester|Backend — Setup Your OSM Harvester]]
 
