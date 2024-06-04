@@ -42,6 +42,8 @@ Until early summer 2023, the project was using Auth0 and Terraform to setup the 
 
 ❌ [[Set up Your S3|Backend — Setup Your S3]]
 
+In May 2024, we deprecated the use of the Vercel API and rely solely on the Supabase functionality. See the following deprecated wiki pages to understand the former setup and code.
+
 ❌ [[External‐Providers-‐-Setup‐Vercel]]
 
 ❌ [[Backend-‐-Deploy‐Your‐Vercel‐API]]
