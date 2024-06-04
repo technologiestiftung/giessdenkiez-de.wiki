@@ -45,3 +45,5 @@ Until early summer 2023, the project was using Auth0 and Terraform to setup the 
 ❌ [[External‐Providers-‐-Setup‐Vercel]]
 
 ❌ [[Frontend-‐-Deploying-with-Vercel]]
+
+❌ [[Backend-‐-Deploy‐Your‐Vercel‐API]]
