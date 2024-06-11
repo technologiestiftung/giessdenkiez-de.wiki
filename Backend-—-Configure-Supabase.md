@@ -19,6 +19,22 @@ Supabase will create a database according to the SQL statements in the `supabase
 
 💡 We highly recommend to transform your tree data into the current Gieß den Kiez data structure to avoid customization of the Frontend. However, if you like to use a customized database schema, please read about Supabase [migrations](https://supabase.com/docs/reference/cli/supabase-db-diff) to keep track of your changes.
 
+## Role Level Security (RLS)
+The database migrations defined in the [Gieß den Kiez API Repo](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api) repository define important security mechanisms of the database, called "Role Level Security". Those rules prevent the database tables to be accessible publicly. They are defined to be as restrictive as possible while at the same time enabling all functionality required for operating the Gieß den Kiez application. In case you want to setup your own database schema or adapt our schema, make sure to follow the best practice guidelines of Supabase for [Role Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+An example RLS for the table `trees_watered` which stores the waterings for specific trees is:
+
+```
+create policy "Enable select for authenticated users only"
+on "public"."trees_watered"
+as permissive
+for select
+to authenticated
+using (true);
+```
+
+Please view the migration files in the [migrations folder](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api/tree/master/supabase/migrations) to see all RLS rules.
+
 ## Use Supabase for Storage
 
 _Gieß den Kiez_ uses Supabase Storage to store two files:
