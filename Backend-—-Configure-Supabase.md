@@ -35,6 +35,29 @@ using (true);
 
 Please view the migration files in the [migrations folder](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api/tree/master/supabase/migrations) to see all RLS rules.
 
+
+## Database Functions
+
+Please note, that the mentioned migrations in the [migrations folder](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api/tree/master/supabase/migrations) also define some database functions, which define Postgres queries which are too complex to be constructed using the [Supabase Javascript Client](https://supabase.com/docs/reference/javascript/installing). Using [Remove Procedure Calls](https://supabase.com/docs/reference/javascript/rpc), the Javascript client can call those functions. An example is the function `waterings_for_tree` which allows the frontend to fetch all waterings for a specific tree:
+
+```
+CREATE OR REPLACE FUNCTION public.waterings_for_tree(t_id text)
+ RETURNS TABLE(amount numeric, "timestamp" timestamp with time zone, username text, id integer, tree_id text)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+BEGIN
+	RETURN query
+	
+	SELECT trees_watered.amount, trees_watered.timestamp, trees_watered.username, trees_watered.id, trees_watered.tree_id FROM trees_watered WHERE trees_watered.tree_id = t_id;
+		
+END;
+$function$
+```
+
+This function also demonstrates the use of `SECURITY DEFINER`, which bypasses the restrictive RLS on the `trees_watered`. This way it is possible to prevent the frontend to fetch all waterings, but allows it to fetch waterings for a single tree. Please note that this is only an example function used for Gieß den Kiez, for a complete list of the database functions, read all migrations in the [migrations folder](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api/tree/master/supabase/migrations).
+
+
 ## Use Supabase for Storage
 
 _Gieß den Kiez_ uses Supabase Storage to store two files:
