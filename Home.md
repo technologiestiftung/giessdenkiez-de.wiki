@@ -36,21 +36,3 @@ To make Gieß den Kiez work properly, you need to set up accounts at the followi
 5. [[How it works|Frontend — How it works]]
 6. [[Testing & Code Quality|Frontend — Testing and Code Quality]]
 7. [[Deploying on Vercel|Frontend — Deploying with Vercel]]
-
-### Deprecated
-
-Until early summer 2023, the project was using Auth0 and Terraform to setup the Backend using several AWS services. This was not proven to be developer friendly which is thy we migrated the while bacend to Supabase. However, the provide the following, deprecated wiki pages to understand the former setup and code.
-
-❌ [[Set up Your Database|Backend — Setup Your Database]]
-
-❌ [[Set up Your Database API|Backend — Setup Your Database API]]
-
-❌ [[Set up Your User Management API|Backend — Setup Your User Management API]]
-
-❌ [[Set up Your S3|Backend — Setup Your S3]]
-
-In May 2024, we deprecated the use of the Vercel API and rely solely on the Supabase functionality. See the following deprecated wiki pages to understand the former setup and code.
-
-❌ [[External‐Providers-‐-Setup‐Vercel]]
-
-❌ [[Backend-‐-Deploy‐Your‐Vercel‐API]]
