@@ -1,4 +1,4 @@
-Testing is essential to ensure code quality and avoid bugs. We use TypeScript for type safety, unit and snapshot testing for bug prevention, and storybook for visual testing.
+Testing is essential to ensure code quality and avoid bugs. We use TypeScript for type safety, unit and snapshot testing for bug prevention.
 
 ## TypeScript
 
@@ -6,10 +6,8 @@ Our [TypeScript](http://typescriptlang.org/) (TS) configuration is yet still loo
 
 ## Unit Testing
 
-We use [Jest](https://jestjs.io/) with [Testing Library](https://testing-library.com/) to test our utils and React components.
-See the `jest.config.js` file and the `src/__test__` folder for details on the configuration.
+We use [Vitest](https://vitest.dev/) for unit testing.
 
-## Storybook
+## End To End Testing
 
-We use [Storybook](https://storybook.js.org/) to run our React components in an isolated environment that lets us easily test how they look and how they work.
-Look at the `.storybook` folder for more information on the configuration.
+We use [Playwright](https://playwright.dev/) for end to end testing.

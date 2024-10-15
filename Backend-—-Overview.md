@@ -1,20 +1,3 @@
-<!-- @import "[TOC]" {cmd="toc" depthFrom=2 depthTo=6 orderedList=false} -->
-
-<!-- code_chunk_output -->
-
-- [WIP API Migration](#wip-api-migration)
-	- [General Overview](#general-overview)
-	- [Prerequisites](#prerequisites)
-	- [Birds Eye View (Stack)](#birds-eye-view-stack)
-
-<!-- /code_chunk_output -->
-
-# WIP API Migration
-
-We are in the process of moving the API and database to Supabase. This wiki is currently outdated. Please refer to the [backend repo](https://github.com/technologiestiftung/giessdenkiez-de-supabase/) for up to date infos on how to provision and deploy the database.
-
-![](./assets/images/wip.png)
-
 ## General Overview
 
 The backend for the Giessdenkiez application consists of several services. At the heart of it we have an Application Programming Interface (API) written in Typescript running on a service called [vercel.com](https://vercel.com/) that handles the communication with the [Postgres](https://www.postgresql.org/) database where the tree data and the interaction of the users is stored. The database is currently located on [Supabase](https://supabase.io/database) but could also be running on bare metal on your server, or on other services like [Amazon Web Services (AWS) Relational Database Service (RDS)](https://aws.amazon.com/rds/), [Google Cloud SQL](https://cloud.google.com/sql), [Microsoft Azure](https://azure.microsoft.com/en-us/services/postgresql/), [render.com](https://render.com/docs/databases) or [Digitalocean](https://www.digitalocean.com/products/managed-databases/), just to name a few possibilities.

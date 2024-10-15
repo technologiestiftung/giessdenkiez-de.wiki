@@ -1,30 +1,4 @@
-Welcome to the frontend documentation of **Gieß Den Kiez**!
-
-## Stack
-
-### The client stack
-
-- **UI Framework**: [Next.js](https://nextjs.org/), a React framework
-- **State management**: A customized [Unistore](https://github.com/developit/unistore)
-- **External data management and caching**: [React Query](https://github.com/tannerlinsley/react-query)
-- **Map**: [React Map GL](https://github.com/visgl/react-map-gl) and [Deck Gl](https://github.com/visgl/deck.gl)
-- **User Authentication**: [Auth0](https://github.com/auth0/auth0-spa-js)
-- **Styling**: [Styled Components](https://github.com/styled-components/styled-components)
-- **Data visualizations**: [D3](https://github.com/d3/d3)
-- **Icons**: [Material UI Icons](https://material-ui.com/components/material-icons/)
-
-### The development stack
-
-- **Programming Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Unit testing**: [Jest](https://jestjs.io/) with [Testing Library](https://testing-library.com/)
-- **UI-components testing**: [Storybook](https://storybook.js.org/)
-- **Code linting**: [Eslint](https://eslint.org/)
-- **Code formatting**: [Prettier](https://prettier.io/)
-
-### External services stack
-
-- **Map**: [Mapbox](https://www.mapbox.com/)
-- **Authentication**: [Supabase](https://supabase.com/)
+For a detailed guide, follow the README or README_DEV at https://github.com/technologiestiftung/giessdenkiez-de
 
 ## Getting Started
 
@@ -44,41 +18,19 @@ npm install
 npm run dev
 ```
 
-### Quality management
+## Quality management
 
-1. To run the tests while developing, run:
-
-```sh
-npm t # Or npm run test
-```
-
-2. To test your components in an isolated storybook, run:
+1. To run the unit tests
 
 ```sh
-npm run storybook
+test:unit
 ```
 
-3. To find and fix problems in your JavaScript code, run:
+2. To run the end to end tests, you need the database + API setup locally (follow https://github.com/technologiestiftung/giessdenkiez-de-postgres-api)
 
 ```sh
-npm run lint-fix
+test:e2e
 ```
-
-4. To format your code automatically, run:
-
-```sh
-npm run prettier:write
-```
-
-5. To type-check your code, run:
-
-```sh
-npm run type-check
-```
-
-### QM with Github actions
-
-To ensure that a pull request is not merged with errors, we use GitHub actions to lint, format, type-check, test, etc. The GitHub actions are located in the `.github/workflows` directory. Failing checks will prevent pull requests from merging unless the warning is ignored by an administrator and the PR merged anyway.
 
 ## Deployment
 

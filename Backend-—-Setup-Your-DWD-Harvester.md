@@ -1,4 +1,9 @@
-The DWD harvester is Python script packed as a docker image that can be run as a GitHub action on a schedule. It will:
+## Purpose
+The DWD harvester is Python script packed as a docker image that can be run as a GitHub action on a schedule.
+
+For detail setup guide, follow the README of the repository: https://github.com/technologiestiftung/giessdenkiez-de-dwd-harvester
+
+It will do the following things:
 
 - Pull radolan data from the DWDs server
 - Stencil this data to only get the rain data from Berlin
@@ -6,20 +11,23 @@ The DWD harvester is Python script packed as a docker image that can be run as a
 - Generate a csv with the trees and the rain sum of the last 30 days
 - Generate vector tiles on Mapbox for mobile usage
 - Push the generated data to Supabase storage
+- Fetch daily weather data via BrightSky API
 
+## How to use
 Refer to the following diagram to understand the relationship between Frontend, Backend and the DWD Harvester. We are aware that this is overly complex and should be simplified. It grew historically into this.
 
-![gdk_dwd_final](/assets/images/dwd-harvester-flow-chart.jpg)
+![gdk_dwd_final](./assets/images/dwd-harvester-flow-chart.jpg)
 
 You will have to update the source code with a shape file of your city to collect rain data for cities other then Berlin. See the detailed documentation in the DWD harvester repository.
 
-You will also have to create an environment and some encrypted repo secrets.
+You will also have to create an environment and some encrypted repo secrets. Refer to the official Github Docs:
 
 - https://docs.github.com/en/actions/reference/environments
 - https://docs.github.com/en/actions/reference/encrypted-secrets
 - https://docs.github.com/en/actions/reference/environment-variables
 
 We are running this from the giessdenkiez-de repository where the frontend is located.
+
 You also need a secret token from your Mapbox account to [upload data](https://docs.mapbox.com/api/maps/uploads/). Your token should have the following permissions.
 
 - `DATASETS:WRITE`
@@ -58,7 +66,7 @@ jobs:
     name: Aggregate rain data from DWD radolan
     steps:
       - name: Harvester
-        uses: docker://technologiestiftung/giessdenkiez-de-dwd-harvester:v2.5.0
+        uses: docker://technologiestiftung/giessdenkiez-de-dwd-harvester:v2.7.0
         id: harvester
         env:
           PG_SERVER: ${{ secrets.PG_SERVER }}
@@ -78,6 +86,8 @@ jobs:
           SKIP_MAPBOX: "False"
           LIMIT_DAYS: ${{ vars.LIMIT_DAYS }}
           SURROUNDING_SHAPE_FILE: ${{ vars.SURROUNDING_SHAPE_FILE }}
+          WEATHER_HARVEST_LAT: ${{ vars.WEATHER_HARVEST_LAT }}
+          WEATHER_HARVEST_LNG: ${{ vars.WEATHER_HARVEST_LNG }}
 ```
 
 To test if this is working as desired you should run the action using the workflow_dispatch trigger from the GitHub user interface.

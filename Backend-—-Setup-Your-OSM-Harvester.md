@@ -1,42 +1,39 @@
+## Purpose
 The Pumps Harvester is also Python script, packed as an Docker image that is run as a GitHub action from our giessdenkiez-de repository. See our [current active action here](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml). It harvests pumps data from OSM and outputs the harvested file. Subsequently, for our use case, the harvested pumps data is pushed to Supabase storage.
+
+## How to use
 
 Refer to the following diagram to understand the relationship between Frontend, Backend and the OSM Harvester. We are aware that this is overly complex and should be simplified. It grew historically into this.
 
-![gdk_pumps_final_final](/assets/images/osm-harvester-flow-chart.jpg)
+![gdk_pumps_final_final](./assets/images/osm-harvester-flow-chart.jpg)
 
 In the example below we omit all comments that are the same as in the DWD harvester example. Create the file `.github/workflows/pumps-harvester.yml` and add the following code to it.
 
 See [https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml](https://github.com/technologiestiftung/giessdenkiez-de/blob/master/.github/workflows/pumps.yml) for reference.
 
 ```yaml
-name: Pumps CI
+name: Update Pumps in Supabase Storage
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 4 * * 0"
+  repository_dispatch:
+    # This action can be triggered via Github API webook (see https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#repository_dispatch)
+    types: [pumps_cron]
 
 jobs:
-  pumps:
+  collect_pumps:
+    # Using the payload of the repository_dispatch webhook to specify the environment
+    environment: "${{ github.event.client_payload.environment }}"
     runs-on: ubuntu-latest
-    name: Aggregate pumps data from open street maps
+    name: A job to aggregate pumps data from open street maps and push to GDK Supabase
     steps:
-      # We want the pumps.geojson file to live in the repository therefore
-      # you must check out the repository,
-      - name: Checkout
-        uses: actions/checkout@v2
-        # Use the custom action from our repository
       - name: Pumps data generate step
-        uses: technologiestiftung/giessdenkiez-de-osm-pumpen-harvester@v1.4.1
         id: pumps
-        # The file where we want to write to
+        uses: technologiestiftung/giessdenkiez-de-osm-pumpen-harvester@v1.4.1
         with:
           outfile-path: "public/data/pumps.geojson"
-      # Use the output from the `pumps`
-      # This step is just for showing how to pass strings around
       - name: File output
         run: echo "The file was written to ${{ steps.pumps.outputs.file }}"
-      # Push the harvested file to Supabase storage
       - name: Upload file to supabase
         run: |
           getStatusCode=$(curl -s -o /dev/null -w "%{http_code}" \
@@ -45,7 +42,7 @@ jobs:
           if [ "$getStatusCode" = "200" ]; then
             putStatusCode=$(curl -s -o /dev/null -w "%{http_code}" \
               -X PUT \
-              -H "Authorization: Bearer ${{ secrets.SUPABASE_ACCESS_TOKEN }}" \
+              -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
               -H "Content-Type: application/geo+json" \
               -d "@${{ steps.pumps.outputs.file }}" \
               ${{ vars.SUPABASE_URL }}/storage/v1/object/${{ vars.SUPABASE_DATA_ASSETS_BUCKET }}/pumps.geojson)
@@ -58,7 +55,7 @@ jobs:
           else
             postStatusCode=$(curl -s -o /dev/null -w "%{http_code}" \
               -X POST \
-              -H "Authorization: Bearer ${{ secrets.SUPABASE_ACCESS_TOKEN }}" \
+              -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
               -H "Content-Type: application/geo+json" \
               -d "@${{ steps.pumps.outputs.file }}" \
               ${{ vars.SUPABASE_URL }}/storage/v1/object/${{ vars.SUPABASE_DATA_ASSETS_BUCKET }}/pumps.geojson)
