@@ -15,8 +15,5 @@
 
 - [[Setup & Installation|Frontend — Installation and Setup]]
 - [[Configuration files|Frontend — Configuration files]]
-- [[Code Structure|Frontend — Code Structure]]
-- [[Working With Data|Frontend — Working With Data]]
-- [[How it works|Frontend — How it works]]
 - [[Testing & Code Quality|Frontend — Testing and Code Quality]]
 - [[Deploying on Vercel|Frontend — Deploying with Vercel]]
