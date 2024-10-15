@@ -23,7 +23,7 @@ To make Gieß den Kiez work properly (on your local machine), you need to set up
 1. [[Setup Mapbox|External Providers — Setup Mapbox]]
 2. [[Setup Supabase|External Providers — Setup Supabase]]
 3. [[Setup Vercel|External Providers — Setup Vercel]] (optional, for deploying the Frontend)
-4. [[Setup Pipedream|External Providers — Setup Pipedram]] (optional, for scheduling Github Actions)
+4. [[Setup Pipedream|External-Providers — Setup-Pipedream]] (optional, for scheduling Github Actions)
 
 ### B. Set up the Backend
 
